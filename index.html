@@ -1,667 +1,1621 @@
-
-<!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Chafana — Explore knowledge, understand the world, and grow every day.">
-<title>Chafana — Learn. Explore. Grow.</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --green:#237b58;
-  --green-dark:#17583f;
-  --green-soft:#edf5f0;
-  --pink:#d978a6;
-  --pink-soft:#fff1f6;
-  --ink:#202a25;
-  --muted:#758078;
-  --line:#e7ece8;
-  --paper:#ffffff;
-  --surface:#f7f9f7;
-  --radius:16px;
-  --shadow:0 12px 35px rgba(26,55,39,.07);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'DM Sans',sans-serif;
-  color:var(--ink);
-  background:var(--paper);
-  line-height:1.7;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-.container{width:min(1160px,92%);margin:auto}
-.muted{color:var(--muted)}
-.eyebrow{
-  color:var(--green);
-  text-transform:uppercase;
-  letter-spacing:2px;
-  font-size:11px;
-  font-weight:700;
-}
-h1,h2,h3,h4{font-family:'Manrope',sans-serif;line-height:1.3}
-h1{font-size:clamp(36px,5vw,62px);letter-spacing:-2px}
-h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.7px}
-h3{font-size:19px}
-p{color:var(--muted)}
-button:focus-visible,input:focus-visible{
-  outline:3px solid #9acbb1;
-  outline-offset:3px;
-}
-
-/* HEADER */
-header{
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
-  border-bottom:1px solid var(--line);
-  background:rgba(255,255,255,.96);
-  position:sticky;
-  top:0;
-  z-index:100;
-  backdrop-filter:blur(14px);
-}
-.brand{
-  font-family:'Manrope',sans-serif;
-  font-size:26px;
-  font-weight:800;
-  letter-spacing:-1.3px;
-  color:var(--green);
-}
-.brand span{color:var(--pink)}
-nav{display:flex;align-items:center;gap:30px}
-.nav-btn{
-  border:0;background:none;
-  color:#59645d;font-weight:600;
-  font-size:14px;
-}
-.nav-btn:hover,.nav-btn.active{color:var(--green)}
-.header-right{display:flex;align-items:center;gap:12px}
-.header-search{
-  border:1px solid var(--line);
-  background:var(--surface);
-  padding:9px 14px;
-  border-radius:9px;
-  color:var(--muted);
-  font-size:13px;
-}
-.menu-btn{
-  display:none;border:0;background:none;
-  font-size:25px;color:var(--ink);
-}
-
-/* HERO */
-.hero{
-  background:linear-gradient(115deg,#f0f7f2 0%,#fff7fa 100%);
-  padding:75px 0 80px;
-  overflow:hidden;
-}
-.hero-grid{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:55px;
-  align-items:center;
-}
-.hero-copy h1{margin:17px 0}
-.hero-copy h1 span{color:var(--green)}
-.hero-copy>p{max-width:550px;font-size:16px}
-.hero-search{
-  display:flex;
-  max-width:520px;
-  margin-top:28px;
-  background:white;
-  padding:6px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  box-shadow:var(--shadow);
-}
-.hero-search input{
-  flex:1;min-width:0;
-  border:0;outline:0;
-  padding:11px 13px;
-  background:transparent;
-}
-.primary-btn{
-  border:0;border-radius:8px;
-  background:var(--green);
-  color:white;padding:12px 20px;
-  font-weight:700;
-}
-.primary-btn:hover{background:var(--green-dark)}
-.hero-image{
-  position:relative;
-  height:390px;
-  border-radius:20px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-}
-.hero-image img{width:100%;height:100%;object-fit:cover}
-.image-caption{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:35px 22px 20px;
-  color:white;
-  background:linear-gradient(transparent,rgba(0,0,0,.72));
-}
-.image-caption p{color:#e7eee9;font-size:13px}
-.image-caption h3{font-size:21px}
-
-/* GENERAL SECTIONS */
-section{padding:76px 0}
-.section-heading{
-  display:flex;align-items:end;
-  justify-content:space-between;
-  gap:20px;margin-bottom:28px;
-}
-.section-heading p{margin-top:7px}
-.text-link{
-  color:var(--green);
-  font-size:14px;font-weight:700;
-  border:0;background:none;
-}
-.category-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:17px;
-}
-.category-card{
-  text-align:left;
-  border:1px solid var(--line);
-  border-radius:13px;
-  background:white;
-  overflow:hidden;
-  transition:.2s;
-}
-.category-card:hover{
-  transform:translateY(-4px);
-  box-shadow:var(--shadow);
-  border-color:#b8d7c4;
-}
-.category-card img{
-  width:100%;height:145px;object-fit:cover;
-}
-.category-info{padding:17px}
-.category-info h3{font-size:17px}
-.category-info p{font-size:13px;margin-top:5px}
-.category-count{
-  display:inline-block;
-  margin-top:12px;
-  color:var(--green);
-  font-size:11px;font-weight:700;
-  background:var(--green-soft);
-  padding:4px 9px;border-radius:30px;
-}
-
-/* ARTICLES */
-.article-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:22px;
-}
-.article-card{
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
-  background:white;
-  transition:.2s;
-}
-.article-card:hover{
-  transform:translateY(-4px);
-  box-shadow:var(--shadow);
-}
-.article-card img{
-  width:100%;height:190px;object-fit:cover;
-}
-.article-info{padding:20px}
-.article-category{
-  font-size:11px;color:var(--green);
-  text-transform:uppercase;letter-spacing:1px;
-  font-weight:700;
-}
-.article-info h3{margin:9px 0;font-size:19px}
-.article-info p{font-size:13px}
-.article-read{
-  display:inline-block;
-  margin-top:17px;
-  color:var(--green);
-  font-weight:700;
-  font-size:13px;
-}
-
-/* FEATURE STRIP */
-.feature-strip{
-  background:var(--green-dark);
-  color:white;
-  padding:55px 0;
-}
-.feature-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;align-items:center;
-}
-.feature-strip h2{color:white}
-.feature-strip p{color:#d2e5d9;margin-top:12px}
-.feature-strip img{
-  width:100%;height:240px;
-  object-fit:cover;border-radius:14px;
-}
-.feature-strip .eyebrow{color:#a9d7bb}
-
-/* PAGE */
-.page{display:none;min-height:70vh;padding:50px 0 85px}
-.page.active{display:block}
-.back-btn{
-  border:0;background:var(--green-soft);
-  color:var(--green);padding:10px 15px;
-  border-radius:8px;font-weight:700;
-  margin-bottom:30px;
-}
-.page-title{margin:10px 0}
-.page-intro{font-size:16px;max-width:780px}
-
-/* LESSON */
-.lesson{max-width:850px;margin:auto}
-.lesson-cover{
-  width:100%;height:370px;object-fit:cover;
-  border-radius:16px;margin:27px 0;
-}
-.lesson-meta{
-  display:flex;flex-wrap:wrap;gap:15px;
-  color:var(--muted);font-size:12px;
-  margin-top:15px;
-}
-.lesson-content{margin-top:35px}
-.lesson-content h2{font-size:25px;margin:38px 0 12px}
-.lesson-content h3{margin:23px 0 8px}
-.lesson-content p{margin:12px 0;color:#56635a;font-size:15px}
-.lesson-content ul,.lesson-content ol{
-  padding-left:24px;margin:12px 0;color:#56635a;
-}
-.lesson-content li{margin:7px 0}
-.lesson-content img{
-  width:100%;max-height:380px;object-fit:cover;
-  border-radius:13px;margin:22px 0;
-}
-.lesson-content figure{margin:25px 0}
-.lesson-content figcaption{
-  color:var(--muted);font-size:12px;margin-top:8px;
-}
-.formula-box{
-  background:var(--pink-soft);
-  border-left:4px solid var(--pink);
-  border-radius:8px;padding:20px;
-  margin:22px 0;
-}
-.formula-box strong{color:var(--ink)}
-.formula{
-  font-family:'Manrope',sans-serif;
-  font-size:23px;font-weight:800;
-  color:var(--green);
-  margin-top:8px;
-}
-.info-box{
-  background:var(--green-soft);
-  border-radius:10px;padding:19px;
-  margin:22px 0;
-}
-.info-box strong{color:var(--green)}
-.source-list{border-top:1px solid var(--line);margin-top:35px;padding-top:20px}
-.source-list a{color:var(--green);text-decoration:underline}
-
-/* SEARCH */
-.search-result-count{margin:15px 0 25px}
-.empty-state{
-  padding:35px;background:var(--surface);
-  border-radius:12px;color:var(--muted);
-}
-
-/* ABOUT */
-.about-grid{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:40px;align-items:center;margin-top:30px;
-}
-.about-grid img{width:100%;height:340px;object-fit:cover;border-radius:15px}
-.about-grid p{margin-top:14px}
-
-/* FOOTER */
-footer{
-  background:#f7f9f7;
-  border-top:1px solid var(--line);
-  padding:42px 0 25px;
-}
-.footer-grid{
-  display:grid;grid-template-columns:2fr 1fr 1fr;
-  gap:35px;padding-bottom:30px;
-}
-footer h3{font-size:15px;margin-bottom:12px}
-footer p,footer a{font-size:13px;color:var(--muted)}
-.footer-links{display:grid;gap:8px}
-.footer-bottom{
-  border-top:1px solid var(--line);
-  padding-top:18px;
-  font-size:12px;color:var(--muted);
-  display:flex;justify-content:space-between;
-}
-
-/* RESPONSIVE */
-@media(max-width:850px){
-  .hero-grid{gap:30px}
-  .category-grid{grid-template-columns:repeat(2,1fr)}
-  .article-grid{grid-template-columns:repeat(2,1fr)}
-  nav{gap:16px}
-}
-@media(max-width:650px){
-  header{height:67px;padding:0 4%}
-  .menu-btn{display:block}
-  nav{
-    display:none;position:absolute;
-    top:66px;left:0;right:0;
-    background:white;padding:20px 5%;
-    border-bottom:1px solid var(--line);
-    align-items:flex-start;
-    flex-direction:column;
-  }
-  nav.open{display:flex}
-  .header-search{display:none}
-  .hero{padding:53px 0}
-  .hero-grid{grid-template-columns:1fr}
-  .hero-image{height:260px}
-  section{padding:55px 0}
-  .category-grid{gap:11px}
-  .category-card img{height:115px}
-  .category-info{padding:13px}
-  .category-info h3{font-size:15px}
-  .article-grid{grid-template-columns:1fr}
-  .article-card img{height:200px}
-  .section-heading{align-items:flex-start;flex-direction:column}
-  .feature-grid,.about-grid{grid-template-columns:1fr}
-  .feature-strip img{height:200px}
-  .lesson-cover{height:240px}
-  .lesson-content h2{font-size:22px}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .footer-grid>div:first-child{grid-column:1/-1}
-  .footer-bottom{flex-direction:column;gap:7px}
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <button class="brand" data-action="home" style="border:0;background:none">Cha<span>fana</span></button>
-
-  <nav id="navigation">
-    <button class="nav-btn active" data-action="home">Beranda</button>
-    <button class="nav-btn" data-action="categories">Jelajahi</button>
-    <button class="nav-btn" data-action="about">Tentang</button>
-  </nav>
-
-  <div class="header-right">
-    <button class="header-search" data-action="focus-search">⌕ Cari pengetahuan</button>
-    <button class="menu-btn" data-action="menu" aria-label="Menu">☰</button>
-  </div>
-</header>
-
-<!-- BERANDA -->
-<main id="homePage">
-
-  <div class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">Knowledge • Discovery • Growth</div>
-        <h1>Understand more.<br><span>Explore further.</span></h1>
-        <p>
-          Dunia menyimpan begitu banyak pengetahuan untuk ditemukan.
-          Pelajari sains, matematika, sejarah, teknologi, dan berbagai
-          bidang lainnya melalui penjelasan yang mendalam dan mudah dipahami.
-        </p>
-
-        <form class="hero-search" id="searchForm">
-          <input id="searchInput" type="search"
-            placeholder="Cari topik, ilmu pengetahuan, atau artikel..."
-            aria-label="Cari materi">
-          <button class="primary-btn" type="submit">Cari</button>
-        </form>
-      </div>
-
-      <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1100&q=85"
-          alt="Visualisasi bumi dan jaringan global">
-        <div class="image-caption">
-          <p>EXPLORE THE WORLD</p>
-          <h3>Knowledge opens new perspectives.</h3>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <section id="categorySection">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">Explore subjects</div>
-          <h2>Jelajahi bidang ilmu</h2>
-          <p>Temukan pengetahuan dari berbagai disiplin ilmu.</p>
-        </div>
-      </div>
-      <div class="category-grid" id="categories"></div>
-    </div>
-  </section>
-
-  <section style="background:var(--surface)">
-    <div class="container">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">Selected reading</div>
-          <h2>Artikel pilihan</h2>
-          <p>Mulai perjalanan pengetahuanmu dari topik berikut.</p>
-        </div>
-      </div>
-      <div class="article-grid" id="articles"></div>
-    </div>
-  </section>
-
-  <div class="feature-strip">
-    <div class="container feature-grid">
-      <div>
-        <div class="eyebrow">The power of knowledge</div>
-        <h2>Belajar bukan sekadar menghafal.</h2>
-        <p>
-          Pengetahuan membantu kita memahami bagaimana dunia bekerja,
-          mempertanyakan hal-hal baru, dan melihat suatu persoalan
-          dari berbagai sudut pandang.
-        </p>
-      </div>
-      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1000&q=85"
-        alt="Buku-buku sebagai sumber pengetahuan">
-    </div>
-  </div>
-
-</main>
-
-<!-- HALAMAN DINAMIS -->
-<main id="contentPage" class="page">
-  <div class="container">
-    <button class="back-btn" data-action="home">← Kembali ke beranda</button>
-    <div id="pageContent"></div>
-  </div>
-</main>
-
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="brand">Cha<span>fana</span></div>
-        <p style="max-width:330px;margin-top:12px">
-          A place to learn, explore, and grow.
-          Temukan wawasan baru dan perluas pemahamanmu tentang dunia.
-        </p>
-      </div>
-      <div>
-        <h3>Jelajahi</h3>
-        <div class="footer-links">
-          <a href="#" data-action="categories">Semua kategori</a>
-          <a href="#" data-action="home">Artikel pilihan</a>
-          <a href="#" data-action="about">Tentang Chafana</a>
-        </div>
-      </div>
-      <div>
-        <h3>Chafana</h3>
-        <div class="footer-links">
-          <a href="#" data-action="about">Tentang kami</a>
-          <a href="#" data-action="home">Beranda</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Chafana. All rights reserved.</span>
-      <span>Learn. Explore. Grow.</span>
-    </div>
-  </div>
-</footer>
-
-<script>
-"use strict";
-
-/* =========================
-   DATA KATEGORI
-========================= */
-
-const subjects = [
-  {
-    name:"Matematika",
-    desc:"Angka, pola, aljabar, geometri, dan logika.",
-    image:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    name:"Sains",
-    desc:"Fisika, kimia, biologi, dan fenomena alam.",
-    image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    name:"Geografi",
-    desc:"Bumi, negara, iklim, dan lingkungan.",
-    image:"https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    name:"Sejarah",
-    desc:"Peradaban, tokoh, dan peristiwa masa lalu.",
-    image:"https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    name:"Teknologi",
-    desc:"Komputer, internet, kecerdasan buatan, dan coding.",
-    image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    name:"Astronomi",
-    desc:"Planet, bintang, galaksi, dan alam semesta.",
-    image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    name:"Bahasa",
-    desc:"Bahasa, komunikasi, sastra, dan tata bahasa.",
-    image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80"
-  },
-  {
-    name:"Pengetahuan Umum",
-    desc:"Wawasan menarik dari berbagai bidang kehidupan.",
-    image:"https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=80"
-  }
-];
-
-/* =========================
-   DATA ARTIKEL
-========================= */
-
-const lessons = [
-
-{
-id:"pi",
-title:"Mengenal Bilangan Pi (π)",
-category:"Matematika",
-desc:"Memahami konstanta matematika yang menjadi dasar perhitungan lingkaran.",
-image:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1100&q=85",
-intro:"Bilangan Pi atau π merupakan salah satu konstanta paling terkenal dalam matematika. Nilainya digunakan untuk menjelaskan hubungan antara keliling dan diameter setiap lingkaran, baik lingkaran berukuran kecil maupun sangat besar.",
-content:`
-<h2>1. Apa sebenarnya bilangan Pi?</h2>
-<p>Pi (π) adalah konstanta matematika yang menunjukkan perbandingan antara keliling suatu lingkaran dengan diameternya. Perbandingan ini selalu sama, tidak peduli seberapa besar atau kecil lingkaran tersebut.</p>
-<p>Nilai Pi dimulai dengan angka 3,1415926535... dan angka di belakang koma terus berlanjut tanpa pola berulang yang tetap. Karena itu, Pi termasuk bilangan irasional.</p>
-
-<div class="formula-box">
-<strong>Nilai pendekatan Pi</strong>
-<div class="formula">π ≈ 3,14159</div>
-<p>Dalam perhitungan sederhana, nilai ini sering dibulatkan menjadi 3,14 atau 22/7.</p>
-</div>
-
-<figure>
-<img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1100&q=85" alt="Konsep matematika dan geometri">
-<figcaption>Matematika membantu menjelaskan pola dan hubungan dalam bentuk geometri.</figcaption>
-</figure>
-
-<h2>2. Memahami diameter dan jari-jari</h2>
-<p>Sebelum menggunakan Pi, kita perlu memahami dua bagian penting dalam lingkaran.</p>
-<ul>
-<li><strong>Diameter:</strong> garis lurus yang melewati titik pusat dan menghubungkan dua titik pada keliling lingkaran.</li>
-<li><strong>Jari-jari:</strong> jarak dari titik pusat menuju bagian tepi lingkaran.</li>
-</ul>
-<p>Diameter memiliki panjang dua kali jari-jari. Jika jari-jari adalah 7 cm, diameternya adalah 14 cm.</p>
-
-<h2>3. Mengapa nilai Pi selalu sama?</h2>
-<p>Bayangkan kamu memiliki dua lingkaran dengan ukuran berbeda. Lingkaran pertama berdiameter 10 cm dan lingkaran kedua berdiameter 20 cm. Jika keliling masing-masing dibagi dengan diameternya, hasilnya akan mendekati angka yang sama, yaitu Pi.</p>
-<p>Hal ini terjadi karena bentuk lingkaran memiliki hubungan geometris yang tetap antara keliling dan diameter.</p>
-
-<h2>4. Rumus yang menggunakan Pi</h2>
-<h3>Menghitung keliling lingkaran</h3>
-<div class="formula-box">
-<strong>Rumus keliling</strong>
-<div class="formula">K = 2 × π × r</div>
-<p>Keterangan: K adalah keliling dan r adalah jari-jari.</p>
-</div>
-
-<h3>Menghitung luas lingkaran</h3>
-<div class="formula-box">
-<strong>Rumus luas</strong>
-<div class="formula">L = π × r²</div>
-<p>Keterangan: L adalah luas dan r² berarti jari-jari dikalikan dengan dirinya sendiri.</p>
-</div>
-
-<h2>5. Contoh perhitungan</h2>
-<p>Sebuah lingkaran memiliki jari-jari 7 cm. Berapa kelilingnya jika menggunakan π = 22/7?</p>
-<ol>
-<li>Tulis rumus: K = 2 × π × r.</li>
-<li>Masukkan angka: K = 2 × 22/7 × 7.</li>
-<li>Sederhanakan: K = 2 × 22.</li>
-<li>Hasilnya: K = 44 cm.</li>
-</ol>
-<div class="info-box">
-<strong>Kesimpulan contoh</strong>
-<p>Keliling lingkaran dengan jari-jari 7 cm adalah 44 cm.</p>
-</div>
-
-<h2>6. Penggunaan Pi dalam kehidupan</h2>
-<p>Pi bukan hanya digunakan dalam soal sekolah. Konstanta ini juga berperan dalam berbagai bidang, seperti:</p>
-<ul>
-<li>Arsitektur untuk menghitung ukuran bagian bangunan berbentuk lingkaran.</li>
-<li>Teknik untuk merancang roda, pipa, dan komponen mesin.</li>
-<li>Fisika untuk mempelajari gerak melingkar dan gelombang.</li>
-<li>Astronomi untuk membantu perhitungan berbagai bentuk dan gerakan benda langit.</li>
-</ul>
-
-<h2>7. Fakta menarik tentang Pi</h2>
-<p>Pi merupakan bilangan irasional. Artinya, bentuk desimalnya tidak berakhir dan tidak memiliki pola pengulangan tetap. Komputer modern dapat menghitung Pi hingga jumlah digit yang sangat besar.</p>
-<p>Meskipun memiliki banyak digit, sebagian besar perhitungan sehari-hari cukup menggunakan pendekatan 3,14 atau 22/7.</p>
-
-<div class="info-box">
-<strong>Inti pembelajaran</strong>
-<p>Pi adalah perbandingan keliling dan diameter lingkaran. Konstan
+<!DOCTYPE html>  <html lang="id">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1">  
+<meta name="theme-color" content="#ffffff">  
+<meta name="description" content="Chafana — ensiklopedia digital untuk mempelajari ilmu pengetahuan, teknologi, sejarah, dan berbagai bidang ilmu.">  
+<title>Chafana — Knowledge & Education</title>  <link rel="preconnect" href="https://fonts.googleapis.com">  
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">  <style>  
+:root {  
+ --green:#247b58;  
+ --green-dark:#175b40;  
+ --green-light:#eaf4ee;  
+ --pink:#e8c3d5;  
+ --pink-light:#fbf1f6;  
+ --bg:#ffffff;  
+ --surface:#f7f9f7;  
+ --surface2:#eef2ef;  
+ --text:#202a24;  
+ --muted:#758078;  
+ --border:#e4eae5;  
+ --shadow:0 12px 35px rgba(30,70,48,.07);  
+ --radius:16px;  
+}  
+  
+body.dark {  
+ --bg:#111814;  
+ --surface:#19231d;  
+ --surface2:#222e26;  
+ --text:#edf5ef;  
+ --muted:#a3b0a7;  
+ --border:#2d3a31;  
+ --green-light:#20392c;  
+ --pink-light:#382b34;  
+ --shadow:0 12px 35px rgba(0,0,0,.2);  
+}  
+  
+* {box-sizing:border-box;margin:0;padding:0}  
+html {scroll-behavior:smooth}  
+body {  
+ background:var(--bg);  
+ color:var(--text);  
+ font-family:"DM Sans",sans-serif;  
+ line-height:1.7;  
+ transition:background .2s,color .2s;  
+}  
+button,input {font:inherit}  
+button {cursor:pointer}  
+a {color:inherit;text-decoration:none}  
+img {display:block;max-width:100%}  
+.container {width:min(1160px,calc(100% - 40px));margin:auto}  
+.hidden {display:none!important}  
+  
+.topline {  
+ background:var(--green-dark);  
+ color:white;  
+ text-align:center;  
+ padding:7px 12px;  
+ font-size:11px;  
+ letter-spacing:.5px;  
+}  
+  
+header {  
+ position:sticky;  
+ top:0;  
+ z-index:100;  
+ background:var(--bg);  
+ border-bottom:1px solid var(--border);  
+}  
+  
+.nav {  
+ height:76px;  
+ display:flex;  
+ align-items:center;  
+ justify-content:space-between;  
+ gap:25px;  
+}  
+  
+.brand {  
+ display:flex;  
+ align-items:center;  
+ gap:10px;  
+ border:0;  
+ background:none;  
+ color:var(--text);  
+}  
+  
+.brand-icon {  
+ width:40px;height:40px;  
+ display:grid;place-items:center;  
+ background:var(--green);  
+ color:white;  
+ border-radius:13px;  
+ font-family:Manrope,sans-serif;  
+ font-weight:800;  
+ font-size:22px;  
+}  
+  
+.brand-name {  
+ font-family:Manrope,sans-serif;  
+ font-weight:800;  
+ font-size:22px;  
+ letter-spacing:-1px;  
+}  
+.brand-name span {color:var(--green)}  
+  
+.nav-links {display:flex;align-items:center;gap:25px}  
+.nav-links button {  
+ background:none;border:0;  
+ color:var(--muted);  
+ font-size:13px;font-weight:700;  
+}  
+.nav-links button:hover {color:var(--green)}  
+  
+.nav-actions {display:flex;align-items:center;gap:10px}  
+.icon-btn {  
+ width:39px;height:39px;  
+ border:1px solid var(--border);  
+ background:var(--surface);  
+ color:var(--text);  
+ border-radius:11px;  
+ display:grid;place-items:center;  
+ font-size:17px;  
+}  
+  
+.menu-btn {display:none}  
+  
+.hero {  
+ padding:72px 0 65px;  
+ background:  
+ radial-gradient(circle at 85% 15%,var(--pink-light),transparent 30%),  
+ radial-gradient(circle at 10% 90%,var(--green-light),transparent 35%);  
+}  
+  
+.hero-grid {  
+ display:grid;  
+ grid-template-columns:1.1fr .9fr;  
+ gap:55px;  
+ align-items:center;  
+}  
+  
+.eyebrow {  
+ display:inline-flex;  
+ background:var(--green-light);  
+ color:var(--green);  
+ border-radius:40px;  
+ padding:7px 13px;  
+ font-size:11px;  
+ font-weight:800;  
+ letter-spacing:1px;  
+ text-transform:uppercase;  
+}  
+  
+.hero h1 {  
+ font-family:Manrope,sans-serif;  
+ font-size:clamp(38px,5.3vw,65px);  
+ line-height:1.13;  
+ letter-spacing:-2.5px;  
+ margin:23px 0 20px;  
+}  
+.hero h1 span {color:var(--green)}  
+.hero-description {  
+ color:var(--muted);  
+ max-width:550px;  
+ font-size:15px;  
+ line-height:1.95;  
+}  
+  
+.hero-buttons {display:flex;gap:12px;margin-top:29px;flex-wrap:wrap}  
+.btn {  
+ padding:12px 19px;  
+ border-radius:10px;  
+ border:1px solid transparent;  
+ font-size:13px;  
+ font-weight:800;  
+ transition:.2s;  
+}  
+.btn-primary {background:var(--green);color:white}  
+.btn-primary:hover {background:var(--green-dark);transform:translateY(-2px)}  
+.btn-outline {background:var(--bg);border-color:var(--border);color:var(--text)}  
+.btn-outline:hover {border-color:var(--green);color:var(--green)}  
+  
+.hero-image {  
+ height:390px;  
+ position:relative;  
+ overflow:hidden;  
+ border-radius:22px;  
+ box-shadow:var(--shadow);  
+ background:var(--surface);  
+}  
+.hero-image img {width:100%;height:100%;object-fit:cover}  
+.image-label {  
+ position:absolute;  
+ bottom:18px;left:18px;right:18px;  
+ background:rgba(255,255,255,.94);  
+ color:#24352a;  
+ border-radius:12px;  
+ padding:15px 17px;  
+}  
+.image-label strong {display:block;font-size:14px}  
+.image-label small {color:#69766d;font-size:11px}  
+  
+.section {padding:65px 0}  
+.section-soft {background:var(--surface)}  
+.section-head {  
+ display:flex;  
+ align-items:end;  
+ justify-content:space-between;  
+ gap:20px;  
+ margin-bottom:27px;  
+}  
+.section-kicker {  
+ color:var(--green);  
+ text-transform:uppercase;  
+ font-size:10px;  
+ letter-spacing:1.5px;  
+ font-weight:800;  
+}  
+.section-title {  
+ font-family:Manrope,sans-serif;  
+ font-size:clamp(25px,3vw,35px);  
+ line-height:1.3;  
+ letter-spacing:-1px;  
+ margin-top:5px;  
+}  
+.section-description {color:var(--muted);font-size:13px;margin-top:7px}  
+.text-link {color:var(--green);font-size:13px;font-weight:800}  
+  
+.stats {  
+ display:grid;  
+ grid-template-columns:repeat(3,1fr);  
+ gap:15px;  
+ margin-top:36px;  
+}  
+.stat {  
+ border:1px solid var(--border);  
+ background:var(--bg);  
+ border-radius:13px;  
+ padding:17px;  
+}  
+.stat strong {display:block;font-size:24px;color:var(--green);font-family:Manrope}  
+.stat span {font-size:11px;color:var(--muted)}  
+  
+.search-box {  
+ display:flex;  
+ align-items:center;  
+ gap:12px;  
+ max-width:650px;  
+ padding:7px 8px 7px 16px;  
+ background:var(--bg);  
+ border:1px solid var(--border);  
+ border-radius:13px;  
+ box-shadow:var(--shadow);  
+}  
+.search-box input {  
+ flex:1;min-width:0;  
+ border:0;outline:0;  
+ background:transparent;  
+ color:var(--text);  
+ padding:9px 0;  
+ font-size:14px;  
+}  
+.search-box button {  
+ border:0;background:var(--green);  
+ color:white;border-radius:9px;  
+ padding:10px 17px;  
+ font-size:12px;font-weight:800;  
+}  
+  
+.category-grid {  
+ display:grid;  
+ grid-template-columns:repeat(4,1fr);  
+ gap:15px;  
+}  
+.category-card {  
+ background:var(--bg);  
+ border:1px solid var(--border);  
+ border-radius:15px;  
+ padding:21px;  
+ text-align:left;  
+ color:var(--text);  
+ transition:.2s;  
+ min-height:150px;  
+}  
+.category-card:hover {  
+ transform:translateY(-4px);  
+ border-color:var(--green);  
+ box-shadow:var(--shadow);  
+}  
+.category-icon {  
+ width:43px;height:43px;  
+ display:grid;place-items:center;  
+ border-radius:12px;  
+ background:var(--green-light);  
+ color:var(--green);  
+ font-size:21px;  
+ margin-bottom:14px;  
+}  
+.category-card h3 {font-size:14px;font-weight:800}  
+.category-card p {font-size:11px;color:var(--muted);margin-top:5px}  
+.category-count {font-size:10px;color:var(--green);font-weight:800;margin-top:12px}  
+  
+.article-grid {  
+ display:grid;  
+ grid-template-columns:repeat(3,1fr);  
+ gap:20px;  
+}  
+.article-card {  
+ overflow:hidden;  
+ border:1px solid var(--border);  
+ border-radius:15px;  
+ background:var(--bg);  
+ transition:.2s;  
+ cursor:pointer;  
+}  
+.article-card:hover {transform:translateY(-4px);box-shadow:var(--shadow)}  
+.article-image {height:190px;background:var(--surface);overflow:hidden}  
+.article-image img {width:100%;height:100%;object-fit:cover;transition:.4s}  
+.article-card:hover .article-image img {transform:scale(1.04)}  
+.article-content {padding:18px}  
+.article-tag {  
+ display:inline-block;  
+ color:var(--green);  
+ background:var(--green-light);  
+ padding:4px 9px;  
+ border-radius:20px;  
+ font-size:10px;  
+ font-weight:800;  
+}  
+.article-content h3 {  
+ font-family:Manrope,sans-serif;  
+ font-size:17px;  
+ line-height:1.4;  
+ margin:12px 0 8px;  
+}  
+.article-content p {font-size:12px;color:var(--muted);line-height:1.8}  
+.article-meta {  
+ display:flex;justify-content:space-between;  
+ margin-top:17px;padding-top:12px;  
+ border-top:1px solid var(--border);  
+ color:var(--muted);font-size:10px;  
+}  
+  
+.search-results {margin-top:28px}  
+.result-heading {font-size:14px;font-weight:800;margin-bottom:15px}  
+.empty {  
+ text-align:center;  
+ padding:50px 20px;  
+ background:var(--surface);  
+ border-radius:15px;  
+ color:var(--muted);  
+}  
+  
+.page-view {display:none;min-height:65vh}  
+.page-view.active {display:block}  
+#homePage.active {display:block}  
+  
+.page-heading {  
+ padding:50px 0 35px;  
+ background:var(--surface);  
+}  
+.breadcrumb {font-size:11px;color:var(--muted);margin-bottom:15px}  
+.page-heading h1 {  
+ font-family:Manrope,sans-serif;  
+ font-size:clamp(28px,4vw,42px);  
+ letter-spacing:-1.5px;  
+}  
+.page-heading p {color:var(--muted);font-size:14px;margin-top:8px}  
+  
+.content-area {padding:45px 0 70px}  
+  
+.article-layout {  
+ display:grid;  
+ grid-template-columns:minmax(0,1fr) 260px;  
+ gap:45px;  
+ align-items:start;  
+}  
+.article-main {min-width:0}  
+.article-main h1 {  
+ font-family:Manrope,sans-serif;  
+ font-size:clamp(30px,4vw,45px);  
+ line-height:1.2;  
+ letter-spacing:-1.4px;  
+ margin:13px 0;  
+}  
+.article-lead {font-size:17px;color:var(--muted);line-height:1.9}  
+.article-cover {  
+ width:100%;height:340px;object-fit:cover;  
+ border-radius:17px;margin:28px 0;  
+}  
+.article-body {font-size:15px;line-height:2;color:var(--text)}  
+.article-body h2 {  
+ font-family:Manrope,sans-serif;  
+ font-size:25px;  
+ margin:37px 0 13px;  
+ line-height:1.4;  
+}  
+.article-body h3 {font-size:18px;margin:24px 0 8px}  
+.article-body p {margin:12px 0}  
+.article-body ul,.article-body ol {padding-left:24px;margin:12px 0}  
+.article-body li {margin:7px 0}  
+.formula {  
+ background:var(--green-light);  
+ border-left:4px solid var(--green);  
+ padding:17px 20px;  
+ border-radius:8px;  
+ margin:20px 0;  
+ font-family:serif;  
+ font-size:20px;  
+ overflow-x:auto;  
+}  
+.note {  
+ background:var(--pink-light);  
+ border-left:4px solid var(--pink);  
+ border-radius:8px;  
+ padding:15px 18px;  
+ margin:20px 0;  
+ font-size:13px;  
+}  
+.article-sidebar {  
+ position:sticky;top:100px;  
+ background:var(--surface);  
+ border:1px solid var(--border);  
+ border-radius:14px;padding:20px;  
+}  
+.article-sidebar h3 {font-size:14px;margin-bottom:13px}  
+.article-sidebar a {  
+ display:block;  
+ font-size:12px;  
+ color:var(--muted);  
+ padding:8px 0;  
+ border-bottom:1px solid var(--border);  
+}  
+.article-sidebar a:hover {color:var(--green)}  
+.article-actions {display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}  
+.small-btn {  
+ background:var(--surface);  
+ border:1px solid var(--border);  
+ color:var(--text);  
+ padding:9px 12px;  
+ border-radius:9px;  
+ font-size:11px;font-weight:700;  
+}  
+  
+.filter-row {display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px}  
+.filter-btn {  
+ padding:8px 14px;  
+ border-radius:30px;  
+ border:1px solid var(--border);  
+ color:var(--muted);  
+ background:var(--bg);  
+ font-size:11px;font-weight:700;  
+}  
+.filter-btn.active {background:var(--green);color:white;border-color:var(--green)}  
+  
+.about-grid {  
+ display:grid;  
+ grid-template-columns:1fr 1fr;  
+ gap:35px;align-items:center;  
+}  
+.about-grid img {height:330px;width:100%;object-fit:cover;border-radius:17px}  
+.about-grid p {color:var(--muted);font-size:14px;line-height:2;margin-top:15px}  
+  
+footer {  
+ background:#172c20;  
+ color:#e6f0e9;  
+ padding:50px 0 25px;  
+}  
+.footer-grid {  
+ display:grid;  
+ grid-template-columns:2fr 1fr 1fr;  
+ gap:35px;  
+}  
+footer h3 {font-family:Manrope;font-size:19px;margin-bottom:12px}  
+footer p,footer a {font-size:12px;color:#b4c6ba;line-height:2}  
+footer a {display:block}  
+footer a:hover {color:white}  
+.footer-bottom {  
+ border-top:1px solid #34503d;  
+ margin-top:35px;padding-top:20px;  
+ color:#9fb3a5;font-size:10px;  
+}  
+  
+.toast {  
+ position:fixed;bottom:25px;left:50%;  
+ transform:translate(-50%,20px);  
+ background:#20392b;color:white;  
+ padding:12px 19px;border-radius:10px;  
+ font-size:12px;opacity:0;  
+ pointer-events:none;  
+ transition:.25s;z-index:500;  
+}  
+.toast.show {opacity:1;transform:translate(-50%,0)}  
+  
+@media(max-width:850px) {  
+ .hero-grid {grid-template-columns:1fr;gap:30px}  
+ .hero-image {height:300px}  
+ .category-grid {grid-template-columns:repeat(3,1fr)}  
+ .article-grid {grid-template-columns:repeat(2,1fr)}  
+ .article-layout {grid-template-columns:1fr}  
+ .article-sidebar {position:static}  
+ .nav-links {gap:13px}  
+}  
+@media(max-width:600px) {  
+ .container {width:calc(100% - 30px)}  
+ .nav {height:65px}  
+ .nav-links {  
+  display:none;  
+  position:absolute;top:65px;left:0;right:0;  
+  background:var(--bg);  
+  border-bottom:1px solid var(--border);  
+  padding:18px;  
+  flex-direction:column;align-items:stretch;  
+ }  
+ .nav-links.open {display:flex}  
+ .nav-links button {text-align:left;padding:8px}  
+ .menu-btn {display:grid}  
+ .brand-name {font-size:20px}  
+ .hero {padding:48px 0}  
+ .hero h1 {letter-spacing:-1.7px}  
+ .hero-image {height:245px}  
+ .section {padding:48px 0}  
+ .section-head {align-items:start;flex-direction:column}  
+ .category-grid {grid-template-columns:repeat(2,1fr);gap:10px}  
+ .category-card {padding:15px;min-height:135px}  
+ .article-grid {grid-template-columns:1fr}  
+ .article-image {height:205px}  
+ .stats {gap:8px}  
+ .stat {padding:12px}  
+ .stat strong {font-size:20px}  
+ .search-box {gap:6px}  
+ .search-box button {padding:10px}  
+ .article-cover {height:230px}  
+ .article-body {font-size:14px}  
+ .about-grid {grid-template-columns:1fr}  
+ .about-grid img {height:230px}  
+ .footer-grid {grid-template-columns:1fr 1fr}  
+ .footer-grid>div:first-child {grid-column:1/-1}  
+}  
+</style>  </head>  <body>  <div class="topline">  
+CHAFANA KNOWLEDGE PLATFORM · LEARN. EXPLORE. GROW.  
+</div>  <header>  
+ <div class="container nav">  
+  <button class="brand" onclick="goHome()">  
+   <span class="brand-icon">C</span>  
+   <span class="brand-name">Cha<span>fana</span></span>  
+  </button>    <nav class="nav-links" id="navLinks">  
+   <button onclick="goHome()">Beranda</button>  
+   <button onclick="showCategories()">Bidang Ilmu</button>  
+   <button onclick="showAllArticles()">Artikel</button>  
+   <button onclick="showBookmarks()">Tersimpan</button>  
+   <button onclick="showAbout()">Tentang</button>  
+  </nav>    <div class="nav-actions">  
+   <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">☾</button>  
+   <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>  
+  </div>  
+ </div>  
+</header>  <main>  <!-- BERANDA -->  <div id="homePage" class="page-view active">  <section class="hero">  
+ <div class="container hero-grid">  
+  <div>  
+   <span class="eyebrow">Knowledge for everyone</span>  
+   <h1>Explore the world of <span>knowledge.</span></h1>  
+   <p class="hero-description">  
+    Selamat datang di Chafana. Temukan berbagai pengetahuan,  
+    pelajari konsep ilmiah, pahami sejarah, dan jelajahi dunia  
+    melalui ensiklopedia digital yang disusun secara sistematis.  
+   </p>  
+   <div class="hero-buttons">  
+    <button class="btn btn-primary" onclick="showCategories()">Jelajahi bidang ilmu →</button>  
+    <button class="btn btn-outline" onclick="focusSearch()">Cari materi</button>  
+   </div>  
+   <div class="stats">  
+    <div class="stat"><strong>20+</strong><span>Bidang ilmu direncanakan</span></div>  
+    <div class="stat"><strong>5.000+</strong><span>Target materi</span></div>  
+    <div class="stat"><strong>24/7</strong><span>Akses pembelajaran</span></div>  
+   </div>  
+  </div>  
+  <div class="hero-image">  
+   <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1100&q=85" alt="Perpustakaan modern">  
+   <div class="image-label">  
+    <strong>Knowledge opens new perspectives.</strong>  
+    <small>Learn something new every day.</small>  
+   </div>  
+  </div>  
+ </div>  
+</section>  <section class="section">  
+ <div class="container">  
+  <div class="section-head">  
+   <div>  
+    <div class="section-kicker">Discover knowledge</div>  
+    <h2 class="section-title">Cari pengetahuan yang ingin kamu pelajari.</h2>  
+    <p class="section-description">Cari berdasarkan judul, kata kunci, kategori, atau isi artikel.</p>  
+   </div>  
+  </div>  
+  <div class="search-box" id="mainSearchBox">  
+   <span>⌕</span>  
+   <input id="mainSearch" type="search" placeholder="Contoh: gravitasi, fotosintesis, sejarah..." autocomplete="off">  
+   <button onclick="performSearch()">Cari</button>  
+  </div>  
+  <div id="searchResults" class="search-results hidden"></div>  
+ </div>  
+</section>  <section class="section section-soft" id="categorySection">  
+ <div class="container">  
+  <div class="section-head">  
+   <div>  
+    <div class="section-kicker">Explore subjects</div>  
+    <h2 class="section-title">Jelajahi bidang ilmu.</h2>  
+    <p class="section-description">Pilih bidang ilmu untuk menemukan materi dan pembahasannya.</p>  
+   </div>  
+   <button class="text-link" onclick="showCategories()">Lihat semua bidang →</button>  
+  </div>  
+  <div class="category-grid" id="homeCategories"></div>  
+ </div>  
+</section>  <section class="section">  
+ <div class="container">  
+  <div class="section-head">  
+   <div>  
+    <div class="section-kicker">Featured learning</div>  
+    <h2 class="section-title">Materi pilihan.</h2>  
+    <p class="section-description">Mulai belajar melalui materi pilihan Chafana.</p>  
+   </div>  
+   <button class="text-link" onclick="showAllArticles()">Semua artikel →</button>  
+  </div>  
+  <div class="article-grid" id="featuredArticles"></div>  
+ </div>  
+</section>  </div>  <!-- HALAMAN KATEGORI -->  <section id="categoryPage" class="page-view">  
+ <div class="page-heading">  
+  <div class="container">  
+   <div class="breadcrumb">Beranda / Bidang ilmu</div>  
+   <h1>Bidang ilmu pengetahuan</h1>  
+   <p>Jelajahi berbagai cabang pengetahuan dan pembelajaran.</p>  
+  </div>  
+ </div>  
+ <div class="content-area">  
+  <div class="container">  
+   <div class="category-grid" id="allCategories"></div>  
+  </div>  
+ </div>  
+</section>  <!-- HALAMAN DETAIL KATEGORI -->  <section id="subjectPage" class="page-view">  
+ <div class="page-heading">  
+  <div class="container">  
+   <div class="breadcrumb" id="subjectBreadcrumb">Beranda / Bidang ilmu</div>  
+   <h1 id="subjectTitle"></h1>  
+   <p id="subjectDescription"></p>  
+  </div>  
+ </div>  
+ <div class="content-area">  
+  <div class="container">  
+   <div class="section-head">  
+    <div><h2 class="section-title">Materi pembelajaran</h2></div>  
+   </div>  
+   <div class="article-grid" id="subjectArticles"></div>  
+  </div>  
+ </div>  
+</section>  <!-- HALAMAN SEMUA ARTIKEL -->  <section id="articlesPage" class="page-view">  
+ <div class="page-heading">  
+  <div class="container">  
+   <div class="breadcrumb">Beranda / Artikel</div>  
+   <h1>Perpustakaan artikel</h1>  
+   <p>Kumpulan materi pembelajaran dari berbagai bidang ilmu.</p>  
+  </div>  
+ </div>  
+ <div class="content-area">  
+  <div class="container">  
+   <div class="filter-row" id="articleFilters"></div>  
+   <div class="article-grid" id="allArticles"></div>  
+  </div>  
+ </div>  
+</section>  <!-- HALAMAN ARTIKEL -->  <section id="readerPage" class="page-view">  
+ <div class="content-area">  
+  <div class="container">  
+   <div class="breadcrumb">  
+    <button class="text-link" onclick="goHome()">Beranda</button>  
+    / <span id="readerCategory"></span>  
+   </div>  
+   <div class="article-layout">  
+    <article class="article-main">  
+     <span class="article-tag" id="readerTag"></span>  
+     <h1 id="readerTitle"></h1>  
+     <p class="article-lead" id="readerLead"></p>  
+     <div class="article-actions">  
+      <button class="small-btn" id="bookmarkBtn">☆ Simpan materi</button>  
+      <button class="small-btn" onclick="window.print()">Cetak artikel</button>  
+      <button class="small-btn" onclick="shareArticle()">Bagikan</button>  
+     </div>  
+     <img class="article-cover" id="readerImage" alt="">  
+     <div class="article-body" id="readerBody"></div>  
+     <div class="note">  
+      <strong>Catatan pembelajaran:</strong>  
+      Materi ini disusun sebagai pengantar pendidikan. Untuk  
+      penelitian lebih lanjut, gunakan juga buku akademik dan  
+      sumber ilmiah yang dicantumkan atau direkomendasikan.  
+     </div>  
+     <h2>Artikel terkait</h2>  
+     <div class="article-grid" id="relatedArticles"></div>  
+    </article>  
+    <aside class="article-sidebar">  
+     <h3>Dalam artikel ini</h3>  
+     <div id="tableContents"></div>  
+     <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">  
+     <h3>Informasi artikel</h3>  
+     <p style="font-size:11px;color:var(--muted);line-height:2">  
+      Platform: Chafana<br>  
+      Jenis: Materi pendidikan<br>  
+      Bahasa: Indonesia  
+     </p>  
+    </aside>  
+   </div>  
+  </div>  
+ </div>  
+</section>  <!-- HALAMAN BOOKMARK -->  <section id="bookmarksPage" class="page-view">  
+ <div class="page-heading">  
+  <div class="container">  
+   <div class="breadcrumb">Beranda / Tersimpan</div>  
+   <h1>Materi tersimpan</h1>  
+   <p>Daftar artikel yang kamu simpan untuk dibaca kembali.</p>  
+  </div>  
+ </div>  
+ <div class="content-area">  
+  <div class="container">  
+   <div class="article-grid" id="savedArticles"></div>  
+  </div>  
+ </div>  
+</section>  <!-- TENTANG -->  <section id="aboutPage" class="page-view">  
+ <div class="page-heading">  
+  <div class="container">  
+   <div class="breadcrumb">Beranda / Tentang</div>  
+   <h1>Tentang Chafana</h1>  
+   <p>Learn. Explore. Grow.</p>  
+  </div>  
+ </div>  
+ <div class="content-area">  
+  <div class="container about-grid">  
+   <div>  
+    <span class="eyebrow">Our purpose</span>  
+    <h2 class="section-title" style="margin-top:17px">Pengetahuan adalah pintu untuk memahami dunia.</h2>  
+    <p>  
+     Chafana merupakan proyek platform pembelajaran digital  
+     yang bertujuan menyajikan pengetahuan dari berbagai bidang  
+     ilmu dalam bentuk materi yang sistematis, mudah dipahami,  
+     dan dapat dijelajahi.  
+    </p>  
+    <p>  
+     Kami ingin membantu pembaca memahami bukan hanya apa  
+     yang terjadi, tetapi juga mengapa dan bagaimana suatu  
+     fenomena dapat terjadi.  
+    </p>  
+   </div>  
+   <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1000&q=85" alt="Belajar dan membaca">  
+  </div>  
+ </div>  
+</section>  </main>  <footer>  
+ <div class="container">  
+  <div class="footer-grid">  
+   <div>  
+    <h3>Chafana.</h3>  
+    <p>Learn. Explore. Grow.<br>  
+    Platform pengetahuan untuk menjelajahi dunia ilmu pengetahuan.</p>  
+   </div>  
+   <div>  
+    <h3>Jelajahi</h3>  
+    <a href="#" onclick="goHome();return false">Beranda</a>  
+    <a href="#" onclick="showCategories();return false">Bidang ilmu</a>  
+    <a href="#" onclick="showAllArticles();return false">Artikel</a>  
+   </div>  
+   <div>  
+    <h3>Informasi</h3>  
+    <a href="#" onclick="showAbout();return false">Tentang Chafana</a>  
+    <a href="#" onclick="showBookmarks();return false">Materi tersimpan</a>  
+   </div>  
+  </div>  
+  <div class="footer-bottom">  
+   © <span id="year"></span> Chafana. Learn. Explore. Grow.  
+   <br>Informasi pendidikan untuk memperluas wawasan.  
+  </div>  
+ </div>  
+</footer>  <div class="toast" id="toast"></div>  <script>  
+"use strict";  
+  
+/* ==========================================  
+   1. DATA BIDANG ILMU  
+========================================== */  
+  
+const subjects = [  
+ {  
+  id:"matematika",name:"Matematika",icon:"∑",  
+  description:"Ilmu yang mempelajari bilangan, pola, struktur, ruang, bentuk, dan perubahan melalui penalaran logis.",  
+  image:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"fisika",name:"Fisika",icon:"⚛",  
+  description:"Ilmu alam yang mempelajari materi, energi, gerak, gaya, ruang, waktu, dan hukum alam.",  
+  image:"https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"kimia",name:"Kimia",icon:"⚗",  
+  description:"Ilmu yang mempelajari komposisi, struktur, sifat, dan perubahan materi.",  
+  image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"biologi",name:"Biologi",icon:"⌬",  
+  description:"Ilmu tentang kehidupan, organisme, sel, genetika, ekosistem, dan proses biologis.",  
+  image:"https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"geografi",name:"Geografi",icon:"◎",  
+  description:"Ilmu yang mengkaji fenomena di permukaan bumi dan hubungan manusia dengan lingkungannya.",  
+  image:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"sejarah",name:"Sejarah",icon:"▤",  
+  description:"Kajian sistematis mengenai kehidupan manusia dan peristiwa masa lalu berdasarkan bukti.",  
+  image:"https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"astronomi",name:"Astronomi",icon:"✧",  
+  description:"Ilmu yang mempelajari benda langit, alam semesta, asal-usul, dan evolusinya.",  
+  image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"teknologi",name:"Teknologi",icon:"⌘",  
+  description:"Ilmu dan penerapan pengetahuan untuk menciptakan alat, sistem, serta solusi bagi kebutuhan manusia.",  
+  image:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"bahasa",name:"Bahasa",icon:"文",  
+  description:"Kajian tentang sistem komunikasi, struktur bahasa, makna, dan penggunaannya.",  
+  image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"ekonomi",name:"Ekonomi",icon:"₳",  
+  description:"Ilmu yang mempelajari pilihan manusia dalam menggunakan sumber daya yang terbatas.",  
+  image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"sosiologi",name:"Sosiologi",icon:"♧",  
+  description:"Ilmu yang mempelajari masyarakat, hubungan sosial, kelompok, dan perubahan sosial.",  
+  image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"psikologi",name:"Psikologi",icon:"◉",  
+  description:"Ilmu yang mempelajari perilaku dan proses mental manusia melalui metode ilmiah.",  
+  image:"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"filsafat",name:"Filsafat",icon:"◇",  
+  description:"Kajian kritis mengenai pengetahuan, realitas, nilai, logika, dan kehidupan.",  
+  image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"lingkungan",name:"Ilmu Lingkungan",icon:"♧",  
+  description:"Kajian hubungan antara makhluk hidup, lingkungan fisik, dan aktivitas manusia.",  
+  image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"seni",name:"Seni dan Budaya",icon:"✎",  
+  description:"Kajian ekspresi kreatif, karya seni, tradisi, dan kebudayaan manusia.",  
+  image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=900&q=80"  
+ },  
+ {  
+  id:"kesehatan",name:"Ilmu Kesehatan",icon:"＋",  
+  description:"Ilmu yang mempelajari pemeliharaan kesehatan, pencegahan penyakit, dan kesejahteraan.",  
+  image:"https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=900&q=80"  
+ }  
+];  
+  
+  
+/* ==========================================  
+   2. DATABASE ARTIKEL  
+   Artikel dapat ditambahkan dengan format  
+   yang sama seperti contoh di bawah.  
+========================================== */  
+  
+const articles = [  
+  
+{  
+ id:"bilangan-pi",  
+ title:"Bilangan Pi (π): Pengertian, Sejarah, dan Penerapannya",  
+ subject:"matematika",  
+ level:"Dasar–Menengah",  
+ read:"9 menit",  
+ image:"https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Bilangan Pi adalah konstanta matematika yang menyatakan perbandingan antara keliling lingkaran dan diameternya. Nilainya sekitar 3,14159 dan memiliki peran penting dalam geometri, sains, serta rekayasa.",  
+ sections:[  
+  {  
+   title:"Pengertian bilangan Pi",  
+   body:`  
+   <p>Bilangan Pi, ditulis menggunakan huruf Yunani π, merupakan konstanta matematika yang didefinisikan sebagai perbandingan keliling suatu lingkaran terhadap diameternya. Perbandingan tersebut memiliki nilai yang sama untuk semua lingkaran ideal, tanpa memandang besar atau kecil lingkarannya.</p>  
+   <p>Jika keliling lingkaran dibagi diameternya, hasilnya selalu mendekati 3,14159. Karena itu, Pi menjadi salah satu konstanta paling penting dalam geometri. Pi bukan ukuran panjang tertentu, melainkan bilangan murni yang tidak memiliki satuan.</p>  
+   <div class="formula">π = keliling lingkaran ÷ diameter</div>  
+   <p>Dalam perhitungan sehari-hari, Pi sering dibulatkan menjadi 3,14 atau 22/7. Kedua nilai tersebut merupakan pendekatan, bukan nilai Pi yang tepat.</p>`  
+  },  
+  {  
+   title:"Sejarah perkembangan Pi",  
+   body:`  
+   <p>Peradaban kuno telah menggunakan pendekatan nilai Pi ketika menghitung luas dan keliling lingkaran. Catatan matematika dari Mesir dan Babilonia menunjukkan bahwa masyarakat pada masa itu telah memiliki metode pendekatan untuk menyelesaikan persoalan geometri.</p>  
+   <p>Matematikawan Yunani Archimedes mengembangkan pendekatan yang lebih sistematis dengan menggunakan poligon di dalam dan di luar lingkaran. Dengan membandingkan keliling poligon tersebut, ia memperoleh batas nilai Pi yang lebih akurat daripada pendekatan sebelumnya.</p>  
+   <p>Perkembangan kalkulus dan metode analisis matematika kemudian memungkinkan perhitungan Pi dengan jumlah digit yang sangat banyak. Saat ini, komputer dapat menghitung triliunan digit Pi, meskipun sebagian besar aplikasi praktis hanya memerlukan sedikit digit.</p>`  
+  },  
+  {  
+   title:"Sifat-sifat matematika Pi",  
+   body:`  
+   <p>Pi merupakan bilangan irasional. Artinya, Pi tidak dapat dinyatakan secara tepat sebagai perbandingan dua bilangan bulat. Bentuk desimalnya tidak berakhir dan tidak memiliki pola berulang yang tetap.</p>  
+   <p>Pi juga merupakan bilangan transendental. Secara matematis, hal ini berarti Pi bukan akar dari polinomial tak nol dengan koefisien bilangan bulat. Sifat tersebut memiliki konsekuensi penting dalam sejarah konstruksi geometri klasik.</p>  
+   <p>Walaupun digit desimal Pi tidak berakhir, hal itu tidak berarti semua digitnya telah terbukti muncul dengan frekuensi yang sama. Pertanyaan tentang sifat normalitas Pi masih merupakan persoalan matematika yang belum terselesaikan.</p>`  
+  },  
+  {  
+   title:"Rumus lingkaran yang menggunakan Pi",  
+   body:`  
+   <p>Pi digunakan dalam berbagai rumus yang berkaitan dengan lingkaran. Dua rumus dasar adalah keliling dan luas lingkaran.</p>  
+   <div class="formula">K = 2πr</div>  
+   <p>Keterangan: K adalah keliling lingkaran dan r adalah jari-jari. Rumus ini dapat pula ditulis K = πd, dengan d sebagai diameter.</p>  
+   <div class="formula">L = πr²</div>  
+   <p>L adalah luas lingkaran. Jari-jari harus dikuadratkan sebelum dikalikan dengan Pi.</p>  
+   <p>Dalam geometri ruang, Pi juga muncul dalam rumus volume dan luas permukaan tabung, kerucut, serta bola.</p>`  
+  },  
+  {  
+   title:"Contoh perhitungan",  
+   body:`  
+   <p>Sebuah lingkaran memiliki jari-jari 7 cm. Untuk menghitung kelilingnya, gunakan rumus K = 2πr.</p>  
+   <div class="formula">K = 2 × 22/7 × 7 = 44 cm</div>  
+   <p>Untuk luasnya, gunakan L = πr².</p>  
+   <div class="formula">L = 22/7 × 7 × 7 = 154 cm²</div>  
+   <p>Hasil tersebut menggunakan pendekatan π = 22/7. Pemilihan pendekatan sebaiknya disesuaikan dengan angka yang diberikan dalam soal.</p>`  
+  },  
+  {  
+   title:"Penerapan Pi dalam kehidupan",  
+   body:`  
+   <p>Pi digunakan dalam desain roda, pipa, tangki silinder, komponen mesin, arsitektur, dan berbagai sistem teknik. Ketika suatu benda memiliki bentuk lingkaran atau bagian berbentuk lengkung, Pi sering diperlukan dalam perhitungan geometri.</p>  
+   <p>Dalam fisika dan astronomi, Pi muncul pada perhitungan gerak melingkar, gelombang, orbit, dan model matematika yang melibatkan sudut. Dalam pemrosesan sinyal, konstanta ini juga muncul dalam fungsi trigonometri dan analisis gelombang.</p>  
+   <p>Dengan demikian, Pi bukan sekadar angka yang dipelajari di sekolah. Konstanta ini menghubungkan matematika dasar dengan berbagai penerapan ilmu pengetahuan dan teknologi.</p>`  
+  }  
+ ]  
+},  
+  
+{  
+ id:"aljabar-dasar",  
+ title:"Aljabar: Konsep, Variabel, dan Persamaan",  
+ subject:"matematika",  
+ level:"Dasar",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Aljabar adalah cabang matematika yang menggunakan simbol dan huruf untuk mewakili bilangan serta hubungan di antara bilangan tersebut.",  
+ sections:[  
+  {title:"Pengertian aljabar",body:`<p>Aljabar merupakan cabang matematika yang mempelajari hubungan dan operasi menggunakan simbol, terutama huruf yang mewakili bilangan. Simbol tersebut memungkinkan kita menyatakan aturan umum tanpa harus menuliskan setiap kemungkinan angka satu per satu.</p><p>Contohnya, bentuk x + 5 menyatakan suatu bilangan yang belum diketahui ditambah lima. Huruf x disebut variabel. Nilai variabel dapat ditentukan melalui informasi tambahan atau persamaan.</p>`},  
+  {title:"Unsur-unsur aljabar",body:`<p>Ekspresi aljabar memiliki beberapa unsur penting. Variabel adalah simbol yang mewakili nilai. Koefisien adalah bilangan yang mengalikan variabel. Konstanta adalah bilangan tetap yang tidak memiliki variabel. Suku merupakan bagian ekspresi yang dipisahkan oleh tanda tambah atau kurang.</p><p>Pada bentuk 4x + 7, angka 4 adalah koefisien, x adalah variabel, dan 7 adalah konstanta. Ekspresi tersebut memiliki dua suku, yaitu 4x dan 7.</p>`},  
+  {title:"Persamaan dan pertidaksamaan",body:`<p>Persamaan menyatakan bahwa dua ekspresi memiliki nilai yang sama. Tanda sama dengan digunakan untuk menghubungkan kedua sisi. Contohnya x + 3 = 8.</p><p>Pertidaksamaan menyatakan hubungan lebih besar, lebih kecil, lebih besar atau sama dengan, maupun lebih kecil atau sama dengan. Contohnya x + 3 > 8.</p>`},  
+  {title:"Menyelesaikan persamaan sederhana",body:`<p>Untuk menyelesaikan x + 3 = 8, kita ingin mendapatkan nilai x. Kurangi kedua sisi dengan 3 agar kesetaraan tetap terjaga.</p><div class="formula">x + 3 = 8<br>x = 8 − 3<br>x = 5</div><p>Pemeriksaan dapat dilakukan dengan mengganti x menjadi 5. Hasilnya 5 + 3 = 8, sehingga persamaan benar.</p>`},  
+  {title:"Penerapan aljabar",body:`<p>Aljabar digunakan dalam perhitungan keuangan, ilmu pengetahuan, teknik, pemrograman, dan pemodelan masalah. Misalnya, jika harga satu buku adalah x rupiah, maka harga lima buku dapat ditulis sebagai 5x.</p><p>Penggunaan variabel membuat persoalan lebih mudah digeneralisasi. Kita dapat membangun rumus yang berlaku untuk banyak nilai, bukan hanya satu contoh tertentu.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"gravitasi",  
+ title:"Gravitasi: Gaya Tarik antara Benda Bermassa",  
+ subject:"fisika",  
+ level:"Dasar–Menengah",  
+ read:"11 menit",  
+ image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Gravitasi adalah interaksi fundamental yang menyebabkan benda bermassa saling tarik-menarik. Di Bumi, gravitasi berperan dalam berat benda dan gerak jatuh bebas.",  
+ sections:[  
+  {title:"Pengertian gravitasi",body:`<p>Gravitasi merupakan interaksi yang berkaitan dengan massa dan ruang-waktu. Dalam pendekatan fisika Newton, dua benda bermassa saling memberikan gaya tarik. Besar gaya dipengaruhi oleh massa kedua benda dan jarak antara pusat massanya.</p><p>Gravitasi menjelaskan banyak fenomena sehari-hari, seperti benda yang jatuh ke tanah, air yang mengalir menuruni permukaan, dan gerak Bulan mengelilingi Bumi.</p>`},  
+  {title:"Hukum gravitasi Newton",body:`<p>Isaac Newton merumuskan hukum gravitasi universal yang menyatakan bahwa setiap dua benda bermassa saling menarik dengan gaya yang sebanding dengan hasil kali massa keduanya dan berbanding terbalik dengan kuadrat jarak antara pusat massa.</p><div class="formula">F = G (m₁ × m₂) / r²</div><p>F adalah besar gaya gravitasi, G adalah konstanta gravitasi universal, m₁ dan m₂ adalah massa kedua benda, sedangkan r adalah jarak antara pusat massa keduanya.</p><p>Jika jarak menjadi dua kali lebih besar, gaya gravitasi menjadi seperempat dari nilai awal, selama massa kedua benda tetap.</p>`},  
+  {title:"Gravitasi di permukaan Bumi",body:`<p>Di dekat permukaan Bumi, percepatan gravitasi rata-rata sering didekati dengan nilai 9,8 meter per sekon kuadrat. Nilai sebenarnya dapat sedikit berbeda bergantung pada lokasi, ketinggian, bentuk Bumi, dan distribusi massa di dalamnya.</p><p>Berat merupakan gaya gravitasi yang bekerja pada suatu benda. Berat berbeda dari massa. Massa menunjukkan jumlah materi dan inersia benda, sedangkan berat merupakan gaya yang dapat berubah sesuai medan gravitasi.</p><div class="formula">W = m × g</div>`},  
+  {title:"Gravitasi dan orbit",body:`<p>Orbit terjadi ketika gerak suatu benda dan gaya gravitasi bersama-sama menghasilkan lintasan mengelilingi benda lain. Satelit yang mengorbit Bumi terus dipengaruhi gravitasi, tetapi memiliki kecepatan tangensial sehingga terus bergerak mengelilingi Bumi.</p><p>Bulan mengorbit Bumi karena interaksi gravitasi. Bumi dan planet lainnya mengorbit Matahari dengan prinsip yang sama dalam pendekatan mekanika Newton.</p>`},  
+  {title:"Teori relativitas umum",body:`<p>Albert Einstein mengembangkan relativitas umum, yang menggambarkan gravitasi bukan hanya sebagai gaya dalam pengertian Newton, melainkan sebagai akibat kelengkungan ruang-waktu oleh massa dan energi.</p><p>Teori Newton tetap sangat berguna untuk banyak perhitungan sehari-hari dan teknik. Relativitas umum diperlukan ketika ketelitian sangat tinggi atau kondisi gravitasi sangat kuat, misalnya dalam kajian lubang hitam dan koreksi waktu pada sistem navigasi satelit.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"hukum-newton",  
+ title:"Tiga Hukum Gerak Newton",  
+ subject:"fisika",  
+ level:"Menengah",  
+ read:"12 menit",  
+ image:"https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Tiga hukum Newton menjelaskan hubungan antara gaya, massa, dan gerak benda. Hukum-hukum ini menjadi dasar mekanika klasik.",  
+ sections:[  
+  {title:"Hukum pertama: kelembaman",body:`<p>Hukum pertama Newton menyatakan bahwa benda akan tetap diam atau bergerak lurus beraturan jika resultan gaya yang bekerja padanya sama dengan nol. Kecenderungan mempertahankan keadaan gerak disebut inersia atau kelembaman.</p><p>Ketika bus direm mendadak, penumpang cenderung terus bergerak ke depan karena tubuh mempertahankan keadaan geraknya. Sabuk pengaman membantu memberikan gaya yang diperlukan untuk mengubah gerak tubuh secara lebih aman.</p>`},  
+  {title:"Hukum kedua: hubungan gaya dan percepatan",body:`<p>Hukum kedua menjelaskan bahwa resultan gaya pada benda menyebabkan percepatan. Untuk massa konstan, percepatan sebanding dengan resultan gaya dan berbanding terbalik dengan massa.</p><div class="formula">ΣF = m × a</div><p>Jika gaya resultan diperbesar sementara massa tetap, percepatan bertambah. Jika massa diperbesar sementara gaya tetap, percepatan berkurang.</p>`},  
+  {title:"Hukum ketiga: aksi dan reaksi",body:`<p>Hukum ketiga menyatakan bahwa ketika benda A memberikan gaya pada benda B, benda B memberikan gaya yang sama besar tetapi berlawanan arah pada benda A. Kedua gaya bekerja pada benda yang berbeda.</p><p>Ketika seseorang mendorong dinding, dinding memberikan gaya balik pada orang tersebut. Saat berjalan, kaki mendorong tanah ke belakang dan tanah memberikan gaya gesek ke depan pada kaki.</p>`},  
+  {title:"Contoh penerapan",body:`<p>Ketiga hukum Newton digunakan untuk menganalisis kendaraan, mesin, olahraga, penerbangan, dan gerak benda. Insinyur menggunakan prinsip mekanika untuk memperkirakan gaya pada struktur serta merancang sistem yang aman.</p><p>Hukum-hukum tersebut berlaku sangat baik pada banyak situasi sehari-hari. Untuk kecepatan yang mendekati kecepatan cahaya atau skala atom, diperlukan teori fisika yang lebih luas.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"atom",  
+ title:"Struktur Atom dan Partikel Penyusunnya",  
+ subject:"kimia",  
+ level:"Dasar–Menengah",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Atom merupakan unit dasar suatu unsur kimia yang mempertahankan identitas unsur tersebut dalam reaksi kimia biasa.",  
+ sections:[  
+  {title:"Apa itu atom?",body:`<p>Atom adalah unit terkecil suatu unsur yang masih mempertahankan sifat kimia unsur tersebut. Atom tersusun atas inti atom yang mengandung proton dan neutron, serta elektron yang menempati daerah di sekitar inti.</p><p>Ukuran atom sangat kecil sehingga tidak dapat diamati langsung dengan mata. Struktur atom dipelajari melalui eksperimen, model matematika, dan berbagai teknik pengukuran ilmiah.</p>`},  
+  {title:"Proton, neutron, dan elektron",body:`<p>Proton memiliki muatan listrik positif, elektron memiliki muatan negatif, sedangkan neutron tidak memiliki muatan listrik. Proton dan neutron membentuk inti atom, sementara elektron menempati orbital yang dijelaskan oleh mekanika kuantum.</p><p>Jumlah proton menentukan nomor atom dan identitas unsur. Atom netral memiliki jumlah elektron sama dengan jumlah proton. Atom yang kehilangan atau memperoleh elektron disebut ion.</p>`},  
+  {title:"Nomor atom dan nomor massa",body:`<p>Nomor atom dilambangkan dengan Z dan menyatakan jumlah proton. Nomor massa dilambangkan dengan A dan menyatakan jumlah proton ditambah jumlah neutron pada suatu nuklida.</p><div class="formula">A = Z + N</div><p>N menyatakan jumlah neutron. Atom dari unsur yang sama dapat memiliki jumlah neutron berbeda. Bentuk-bentuk atom tersebut disebut isotop.</p>`},  
+  {title:"Model atom",body:`<p>Model atom berkembang melalui berbagai penelitian. Model awal menggambarkan atom sebagai partikel sederhana, kemudian eksperimen menunjukkan adanya elektron dan inti atom.</p><p>Model Bohr memperkenalkan tingkat energi tertentu bagi elektron dalam atom hidrogen. Model mekanika kuantum modern menggambarkan elektron melalui orbital dan distribusi probabilitas, bukan lintasan planet yang pasti.</p>`},  
+  {title:"Peran atom dalam kehidupan",body:`<p>Atom membentuk molekul dan seluruh materi biasa. Susunan serta interaksi elektron menentukan banyak sifat kimia, termasuk pembentukan ikatan, reaksi, dan karakter bahan.</p><p>Memahami atom membantu menjelaskan sifat air, garam, logam, obat, bahan semikonduktor, dan berbagai material yang digunakan dalam kehidupan sehari-hari.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"ikatan-kimia",  
+ title:"Ikatan Kimia: Ion, Kovalen, dan Logam",  
+ subject:"kimia",  
+ level:"Menengah",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Ikatan kimia merupakan interaksi yang mempertahankan atom atau ion dalam suatu struktur zat. Ikatan berhubungan dengan susunan elektron dan kestabilan sistem.",  
+ sections:[  
+  {title:"Pengertian ikatan kimia",body:`<p>Ikatan kimia merupakan interaksi yang menyebabkan atom atau ion membentuk susunan yang lebih stabil. Dalam pembahasan dasar, elektron valensi memainkan peran penting karena terlibat dalam pembentukan ikatan.</p><p>Ikatan kimia membantu menjelaskan mengapa atom dapat bergabung membentuk molekul atau struktur padat, serta mengapa suatu zat memiliki sifat tertentu.</p>`},  
+  {title:"Ikatan ion",body:`<p>Ikatan ion terbentuk melalui interaksi elektrostatik antara ion bermuatan berlawanan. Dalam contoh sederhana natrium klorida, atom natrium melepaskan satu elektron dan menjadi ion positif, sedangkan atom klorin menerima elektron dan menjadi ion negatif.</p><p>Ion-ion tersebut tersusun dalam kisi kristal. Zat ionik sering memiliki titik leleh tinggi dan dapat menghantarkan listrik ketika ion-ionnya dapat bergerak, misalnya saat dilelehkan atau dilarutkan dalam air.</p>`},  
+  {title:"Ikatan kovalen",body:`<p>Ikatan kovalen terbentuk ketika atom berbagi satu atau lebih pasangan elektron. Ikatan ini umum ditemukan pada molekul seperti air, oksigen, karbon dioksida, dan banyak senyawa organik.</p><p>Ikatan kovalen dapat bersifat polar atau nonpolar bergantung pada distribusi elektron dan perbedaan keelektronegatifan atom yang berikatan.</p>`},  
+  {title:"Ikatan logam",body:`<p>Ikatan logam menjelaskan keterikatan atom-atom dalam logam melalui elektron valensi yang terdelokalisasi pada struktur padat. Model ini membantu menjelaskan konduktivitas listrik dan panas serta kemampuan logam untuk ditempa.</p>`},  
+  {title:"Mengapa ikatan penting?",body:`<p>Jenis ikatan dan struktur zat memengaruhi titik leleh, kelarutan, kekerasan, konduktivitas, dan sifat lainnya. Karena itu, konsep ikatan kimia menjadi dasar untuk memahami material, biokimia, teknologi baterai, dan rekayasa bahan.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"fotosintesis",  
+ title:"Fotosintesis: Cara Tumbuhan Membuat Makanan",  
+ subject:"biologi",  
+ level:"Dasar",  
+ read:"11 menit",  
+ image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Fotosintesis adalah proses biologis yang menggunakan energi cahaya untuk mengubah karbon dioksida dan air menjadi senyawa organik, dengan oksigen dilepaskan dalam fotosintesis oksigenik.",  
+ sections:[  
+  {title:"Pengertian fotosintesis",body:`<p>Fotosintesis merupakan proses yang dilakukan tumbuhan, alga, dan beberapa kelompok bakteri untuk mengubah energi cahaya menjadi energi kimia. Pada tumbuhan hijau, proses ini berlangsung terutama di kloroplas.</p><p>Fotosintesis oksigenik menggunakan air sebagai sumber elektron dan menghasilkan oksigen. Proses ini berperan besar dalam menjaga ketersediaan oksigen atmosfer dan mendukung banyak rantai makanan.</p>`},  
+  {title:"Bahan yang diperlukan",body:`<p>Fotosintesis tumbuhan memerlukan energi cahaya, air, dan karbon dioksida. Air umumnya diserap melalui akar dan diangkut ke daun melalui jaringan xilem. Karbon dioksida masuk terutama melalui stomata pada daun.</p><p>Klorofil dan pigmen lainnya menyerap cahaya pada panjang gelombang tertentu. Tidak semua cahaya yang mengenai daun digunakan dalam fotosintesis.</p>`},  
+  {title:"Persamaan umum fotosintesis",body:`<div class="formula">6CO₂ + 6H₂O + energi cahaya → C₆H₁₂O₆ + 6O₂</div><p>Persamaan ini merupakan gambaran keseluruhan yang disederhanakan. Dalam proses sebenarnya, karbon dioksida dan air mengalami serangkaian reaksi biokimia yang melibatkan banyak molekul antara.</p>`},  
+  {title:"Reaksi terang",body:`<p>Reaksi terang berlangsung pada membran tilakoid kloroplas. Pigmen fotosintetik menyerap energi cahaya, yang digunakan untuk menjalankan aliran elektron. Air dipecah pada fotosistem II, menghasilkan elektron, proton, dan oksigen.</p><p>Rangkaian reaksi ini menghasilkan ATP dan NADPH. Kedua molekul tersebut menyediakan energi dan daya reduksi untuk tahap berikutnya.</p>`},  
+  {title:"Siklus Calvin",body:`<p>Siklus Calvin berlangsung di stroma kloroplas. Karbon dioksida difiksasi oleh enzim Rubisco ke molekul penerima karbon. Serangkaian reaksi kemudian menggunakan ATP dan NADPH untuk menghasilkan senyawa karbon yang dapat digunakan dalam pembentukan karbohidrat.</p><p>Produk awal siklus ini bukan langsung glukosa bebas dalam satu langkah. Senyawa hasilnya digunakan dalam jalur metabolisme tumbuhan untuk membentuk berbagai molekul organik.</p>`},  
+  {title:"Faktor yang memengaruhi fotosintesis",body:`<p>Laju fotosintesis dipengaruhi oleh intensitas dan kualitas cahaya, konsentrasi karbon dioksida, suhu, ketersediaan air, serta kondisi fisiologis tumbuhan.</p><p>Jika salah satu faktor menjadi pembatas, peningkatan faktor lain belum tentu menaikkan laju fotosintesis. Prinsip ini dikenal sebagai konsep faktor pembatas.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"sel",  
+ title:"Sel: Unit Dasar Kehidupan",  
+ subject:"biologi",  
+ level:"Dasar",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Sel merupakan unit struktural dan fungsional dasar kehidupan. Semua organisme tersusun atas satu atau lebih sel.",  
+ sections:[  
+  {title:"Pengertian sel",body:`<p>Sel merupakan unit dasar penyusun makhluk hidup. Sebagian organisme seperti bakteri hanya memiliki satu sel, sedangkan manusia, hewan, dan tumbuhan tersusun atas banyak sel yang dapat memiliki fungsi berbeda.</p><p>Sel menjalankan proses penting seperti metabolisme, pertumbuhan, respons terhadap lingkungan, dan reproduksi.</p>`},  
+  {title:"Membran sel",body:`<p>Membran sel membatasi bagian dalam sel dari lingkungannya. Membran tersusun terutama dari lapisan ganda fosfolipid dengan berbagai protein. Struktur ini bersifat selektif permeabel, artinya mengatur zat yang dapat masuk dan keluar.</p><p>Transportasi melintasi membran dapat berlangsung secara pasif, seperti difusi dan osmosis, atau secara aktif dengan menggunakan energi.</p>`},  
+  {title:"Sitoplasma dan organel",body:`<p>Sitoplasma mencakup cairan sel dan berbagai struktur yang berada di antara membran sel dan inti pada sel eukariotik. Organel memiliki fungsi khusus.</p><p>Mitokondria berperan dalam produksi ATP melalui respirasi sel. Ribosom menyusun protein. Retikulum endoplasma dan badan Golgi berperan dalam pemrosesan serta pengangkutan molekul.</p>`},  
+  {title:"Inti sel dan materi genetik",body:`<p>Pada sel eukariotik, inti sel menyimpan sebagian besar DNA. DNA membawa informasi genetik yang digunakan dalam pengaturan aktivitas sel dan pewarisan sifat.</p><p>Sel prokariotik, seperti bakteri, tidak memiliki inti bermembran. Materi genetiknya berada pada wilayah nukleoid.</p>`},  
+  {title:"Sel tumbuhan dan hewan",body:`<p>Sel tumbuhan dan sel hewan sama-sama merupakan sel eukariotik. Keduanya memiliki membran sel, sitoplasma, inti, dan berbagai organel.</p><p>Sel tumbuhan umumnya memiliki dinding sel yang mengandung selulosa, plastida seperti kloroplas pada jaringan fotosintetik, dan vakuola sentral besar. Sel hewan tidak memiliki dinding sel dan kloroplas.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"tata-surya",  
+ title:"Tata Surya: Matahari dan Delapan Planet",  
+ subject:"astronomi",  
+ level:"Dasar",  
+ read:"12 menit",  
+ image:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Tata Surya adalah sistem gravitasi yang terdiri atas Matahari dan berbagai benda langit yang terikat oleh gravitasinya, termasuk planet, satelit alami, asteroid, dan komet.",  
+ sections:[  
+  {title:"Pengertian tata surya",body:`<p>Tata Surya merupakan sistem yang berpusat pada Matahari. Matahari mengandung hampir seluruh massa sistem ini sehingga gravitasinya mendominasi gerak planet dan banyak benda kecil lainnya.</p><p>Selain delapan planet, Tata Surya juga mencakup planet katai, satelit alami, asteroid, komet, meteoroid, serta debu antarplanet.</p>`},  
+  {title:"Matahari",body:`<p>Matahari adalah bintang yang berada di pusat Tata Surya. Energinya berasal dari fusi nuklir di inti, terutama penggabungan inti hidrogen menjadi helium.</p><p>Cahaya dan energi Matahari memengaruhi iklim, cuaca, fotosintesis, dan kondisi lingkungan Bumi. Tanpa energi Matahari, kehidupan seperti yang dikenal saat ini tidak akan berlangsung.</p>`},  
+  {title:"Delapan planet",body:`<p>Delapan planet dalam Tata Surya adalah Merkurius, Venus, Bumi, Mars, Jupiter, Saturnus, Uranus, dan Neptunus.</p><p>Empat planet bagian dalam merupakan planet kebumian yang relatif berbatu. Jupiter dan Saturnus dikenal sebagai raksasa gas, sedangkan Uranus dan Neptunus sering dikelompokkan sebagai raksasa es.</p>`},  
+  {title:"Planet katai dan benda kecil",body:`<p>Planet katai mengorbit Matahari dan memiliki bentuk yang hampir bulat akibat gravitasinya sendiri, tetapi belum membersihkan lingkungan orbitnya dari benda-benda lain. Pluto termasuk planet katai.</p><p>Asteroid banyak ditemukan di sabuk asteroid antara Mars dan Jupiter. Komet mengandung es dan debu, serta dapat membentuk koma dan ekor ketika mendekati Matahari.</p>`},  
+  {title:"Gerak planet",body:`<p>Planet bergerak mengelilingi Matahari pada orbit yang secara umum berbentuk elips. Hukum Kepler menjelaskan pola gerak orbit planet, sedangkan gravitasi Newton memberikan dasar fisika untuk memahami gerak tersebut.</p><p>Rotasi adalah gerak planet berputar pada sumbunya. Revolusi adalah gerak planet mengelilingi Matahari. Kedua gerak ini berhubungan dengan panjang hari dan tahun planet.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"lapisan-bumi",  
+ title:"Struktur Lapisan Bumi",  
+ subject:"geografi",  
+ level:"Dasar",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Bumi memiliki struktur internal berlapis yang terdiri atas kerak, mantel, inti luar, dan inti dalam. Setiap lapisan memiliki komposisi serta sifat fisik yang berbeda.",  
+ sections:[  
+  {title:"Gambaran umum struktur Bumi",body:`<p>Bumi tidak tersusun dari satu material yang seragam. Berdasarkan sifat dan komposisinya, bagian dalam Bumi dibagi menjadi beberapa lapisan. Informasi mengenai bagian dalam Bumi diperoleh antara lain melalui analisis gelombang seismik, pengukuran gravitasi, dan penelitian batuan.</p>`},  
+  {title:"Kerak Bumi",body:`<p>Kerak merupakan lapisan terluar Bumi yang relatif tipis dibandingkan lapisan di bawahnya. Kerak benua umumnya lebih tebal dan memiliki komposisi berbeda dari kerak samudra.</p><p>Kerak bersama bagian paling atas mantel yang kaku membentuk litosfer. Litosfer terpecah menjadi lempeng-lempeng tektonik yang bergerak sangat lambat.</p>`},  
+  {title:"Mantel Bumi",body:`<p>Mantel berada di bawah kerak dan membentuk sebagian besar volume Bumi. Mantel tersusun dari batuan silikat yang pada skala waktu geologi dapat mengalami deformasi dan mengalir sangat lambat.</p><p>Perpindahan panas di mantel berhubungan dengan dinamika interior Bumi dan pergerakan lempeng tektonik.</p>`},  
+  {title:"Inti luar dan inti dalam",body:`<p>Inti luar terutama terdiri atas besi dan nikel dalam keadaan cair. Pergerakan logam cair pada inti luar berperan dalam pembentukan medan magnet Bumi melalui proses geodynamo.</p><p>Inti dalam juga didominasi besi dan nikel, tetapi berada dalam keadaan padat karena tekanan yang sangat tinggi meskipun suhunya sangat panas.</p>`},  
+  {title:"Mengapa struktur Bumi penting?",body:`<p>Struktur internal Bumi membantu menjelaskan gempa bumi, gunung api, pembentukan pegunungan, pergerakan lempeng, dan medan magnet. Pengetahuan ini juga membantu memahami sumber daya alam dan risiko geologi.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"revolusi-industri",  
+ title:"Revolusi Industri: Perubahan Besar dalam Sejarah",  
+ subject:"sejarah",  
+ level:"Menengah",  
+ read:"11 menit",  
+ image:"https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Revolusi Industri adalah rangkaian perubahan teknologi, ekonomi, dan sosial yang mengubah cara manusia memproduksi barang dan mengatur kehidupan masyarakat.",  
+ sections:[  
+  {title:"Latar belakang",body:`<p>Revolusi Industri pertama berkembang di Britania pada abad ke-18. Perubahan ini didukung oleh berbagai faktor, termasuk perkembangan teknologi, ketersediaan modal, perdagangan, sumber daya, dan perubahan dalam organisasi produksi.</p><p>Proses industrialisasi tidak terjadi secara tiba-tiba atau seragam. Perubahan berlangsung bertahap dan kemudian menyebar ke wilayah lain dengan kecepatan serta bentuk yang berbeda.</p>`},  
+  {title:"Revolusi Industri pertama",body:`<p>Periode awal industrialisasi ditandai oleh penggunaan mesin dalam produksi tekstil, perkembangan mesin uap, dan pertumbuhan pabrik. Produksi yang sebelumnya banyak dilakukan secara manual atau dalam skala rumah tangga mulai berpindah ke sistem pabrik.</p><p>Perubahan tersebut meningkatkan kapasitas produksi, tetapi juga mengubah pola kerja, kehidupan perkotaan, dan hubungan antara pekerja dengan pemilik modal.</p>`},  
+  {title:"Perubahan sosial dan ekonomi",body:`<p>Industrialisasi mendorong urbanisasi, yaitu perpindahan penduduk ke kota untuk mencari pekerjaan. Kota-kota industri tumbuh dan menghadapi tantangan seperti kepadatan penduduk, sanitasi, perumahan, serta kondisi kerja.</p><p>Perkembangan industri juga mendorong munculnya kelas pekerja industri dan perubahan struktur ekonomi. Gerakan sosial serta kebijakan ketenagakerjaan berkembang sebagai tanggapan terhadap kondisi tersebut.</p>`},  
+  {title:"Revolusi Industri berikutnya",body:`<p>Perkembangan teknologi listrik, produksi massal, mesin otomatis, komputer, dan jaringan digital membawa gelombang perubahan industri berikutnya. Istilah Revolusi Industri 4.0 sering digunakan untuk menggambarkan integrasi teknologi digital, sensor, data, dan otomatisasi dalam proses industri.</p>`},  
+  {title:"Dampak dan pelajaran sejarah",body:`<p>Revolusi Industri meningkatkan kemampuan produksi dan mengubah transportasi, komunikasi, serta kehidupan ekonomi. Namun, prosesnya juga menimbulkan persoalan sosial dan lingkungan, termasuk polusi dan ketimpangan.</p><p>Mempelajari sejarah industrialisasi membantu masyarakat memahami bahwa teknologi dapat membawa manfaat besar sekaligus tantangan yang perlu dikelola melalui kebijakan dan tanggung jawab sosial.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"internet",  
+ title:"Internet: Cara Kerja Jaringan Global",  
+ subject:"teknologi",  
+ level:"Dasar–Menengah",  
+ read:"11 menit",  
+ image:"https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Internet adalah jaringan global yang menghubungkan banyak jaringan komputer menggunakan seperangkat protokol komunikasi.",  
+ sections:[  
+  {title:"Pengertian internet",body:`<p>Internet merupakan jaringan dari berbagai jaringan komputer yang saling terhubung. Perangkat dapat bertukar informasi melalui infrastruktur komunikasi kabel, serat optik, gelombang radio, dan teknologi jaringan lainnya.</p><p>Internet bukan satu komputer pusat. Infrastruktur dan layanannya dikelola oleh banyak organisasi, penyedia jaringan, pusat data, serta pengguna di seluruh dunia.</p>`},  
+  {title:"Paket data",body:`<p>Ketika informasi dikirim melalui internet, data umumnya dipecah menjadi bagian-bagian yang disebut paket. Paket dapat melewati sejumlah perangkat jaringan sebelum mencapai tujuan.</p><p>Protokol internet menyediakan aturan pengalamatan dan pengiriman paket. Pada banyak aplikasi, protokol transport seperti TCP atau UDP digunakan sesuai kebutuhan komunikasi.</p>`},  
+  {title:"Alamat IP dan DNS",body:`<p>Alamat IP digunakan untuk mengidentifikasi antarmuka jaringan agar paket dapat diarahkan. Terdapat IPv4 dan IPv6 yang memiliki format serta ruang alamat berbeda.</p><p>DNS atau Domain Name System membantu menerjemahkan nama domain yang mudah dibaca manusia menjadi informasi alamat IP atau data lain yang diperlukan oleh sistem jaringan.</p>`},  
+  {title:"Bagaimana situs web dibuka?",body:`<p>Ketika seseorang memasukkan alamat situs, perangkat perlu menemukan informasi server melalui sistem DNS atau mekanisme terkait. Browser kemudian membuat koneksi ke server dan meminta sumber daya halaman.</p><p>Server mengirimkan dokumen seperti HTML, CSS, JavaScript, serta gambar. Browser memproses sumber daya tersebut untuk menampilkan halaman yang dapat digunakan.</p>`},  
+  {title:"Keamanan internet",body:`<p>Internet membawa manfaat besar, tetapi pengguna juga perlu memahami keamanan digital. HTTPS membantu melindungi komunikasi antara browser dan server melalui enkripsi TLS.</p><p>Pengguna tetap perlu berhati-hati terhadap penipuan, tautan palsu, pencurian kata sandi, dan perangkat lunak berbahaya. Keamanan juga memerlukan pembaruan perangkat lunak serta kebiasaan digital yang baik.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"bahasa",  
+ title:"Bahasa: Sistem Komunikasi Manusia",  
+ subject:"bahasa",  
+ level:"Dasar",  
+ read:"9 menit",  
+ image:"https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Bahasa merupakan sistem simbol dan aturan yang digunakan manusia untuk menyampaikan makna, berkomunikasi, dan membangun hubungan sosial.",  
+ sections:[  
+  {title:"Pengertian bahasa",body:`<p>Bahasa merupakan sistem komunikasi yang menggunakan simbol, bunyi, gerak, atau bentuk tertulis yang memiliki makna dalam suatu komunitas. Bahasa memungkinkan manusia menyampaikan informasi, gagasan, perasaan, dan pengalaman.</p><p>Bahasa tidak hanya berfungsi untuk menyampaikan pesan. Bahasa juga berperan dalam pendidikan, kebudayaan, identitas sosial, dan pewarisan pengetahuan.</p>`},  
+  {title:"Fonologi dan bunyi bahasa",body:`<p>Fonologi mempelajari sistem bunyi dalam suatu bahasa. Kajian ini mencakup fonem, yaitu satuan bunyi yang dapat membedakan makna kata dalam bahasa tertentu.</p><p>Setiap bahasa dapat memiliki sistem bunyi dan aturan pengucapan yang berbeda.</p>`},  
+  {title:"Morfologi dan pembentukan kata",body:`<p>Morfologi mempelajari struktur internal kata dan proses pembentukannya. Kata dapat dibentuk melalui proses seperti pengimbuhan, pengulangan, pemajemukan, dan perubahan bentuk lainnya.</p><p>Dalam bahasa Indonesia, misalnya, kata dasar tulis dapat membentuk kata menulis, tulisan, dan penulisan melalui proses morfologis.</p>`},  
+  {title:"Sintaksis dan susunan kalimat",body:`<p>Sintaksis mempelajari cara kata disusun menjadi frasa, klausa, dan kalimat. Susunan kata dapat memengaruhi hubungan gramatikal dan makna yang disampaikan.</p><p>Bahasa memiliki aturan sintaksis yang tidak selalu sama. Karena itu, susunan kalimat yang alami dalam satu bahasa belum tentu sama dalam bahasa lain.</p>`},  
+  {title:"Semantik dan pragmatik",body:`<p>Semantik mempelajari makna bahasa, sedangkan pragmatik mengkaji bagaimana konteks memengaruhi penafsiran ujaran. Sebuah kalimat dapat memiliki makna literal dan makna yang dipahami berdasarkan situasi komunikasi.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"permintaan-penawaran",  
+ title:"Permintaan dan Penawaran dalam Ekonomi",  
+ subject:"ekonomi",  
+ level:"Dasar–Menengah",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Permintaan dan penawaran merupakan konsep dasar ekonomi yang membantu menjelaskan bagaimana harga dan jumlah barang terbentuk di pasar.",  
+ sections:[  
+  {title:"Pengertian permintaan",body:`<p>Permintaan menggambarkan jumlah barang atau jasa yang ingin dan mampu dibeli konsumen pada berbagai tingkat harga selama periode tertentu, dengan faktor lain dianggap tetap.</p><p>Dalam banyak situasi, harga yang lebih rendah berkaitan dengan jumlah yang diminta lebih besar. Hubungan ini dikenal sebagai hukum permintaan, dengan asumsi faktor lain tidak berubah.</p>`},  
+  {title:"Pengertian penawaran",body:`<p>Penawaran menggambarkan jumlah barang atau jasa yang ingin dan mampu dijual produsen pada berbagai tingkat harga selama periode tertentu.</p><p>Dalam banyak situasi, harga yang lebih tinggi mendorong produsen menawarkan jumlah lebih besar karena produksi menjadi lebih menguntungkan, dengan faktor lain dianggap tetap.</p>`},  
+  {title:"Harga keseimbangan",body:`<p>Harga keseimbangan terjadi ketika jumlah yang diminta sama dengan jumlah yang ditawarkan. Pada titik ini, rencana pembelian konsumen sesuai dengan rencana penjualan produsen.</p><p>Jika harga berada di atas tingkat keseimbangan, dapat terjadi surplus. Jika harga berada di bawahnya, dapat terjadi kekurangan atau shortage.</p>`},  
+  {title:"Faktor yang memengaruhi permintaan",body:`<p>Permintaan dapat dipengaruhi oleh pendapatan konsumen, selera, jumlah penduduk, harga barang terkait, perkiraan kondisi masa depan, dan berbagai faktor lainnya.</p><p>Perubahan harga barang itu sendiri menyebabkan pergerakan sepanjang kurva permintaan. Perubahan faktor lain dapat menggeser seluruh kurva.</p>`},  
+  {title:"Faktor yang memengaruhi penawaran",body:`<p>Penawaran dipengaruhi biaya produksi, teknologi, pajak, subsidi, jumlah produsen, harga input, dan perkiraan kondisi pasar. Teknologi yang meningkatkan efisiensi dapat memungkinkan produsen menawarkan lebih banyak barang pada harga yang sama.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"interaksi-sosial",  
+ title:"Interaksi Sosial dalam Kehidupan Masyarakat",  
+ subject:"sosiologi",  
+ level:"Dasar",  
+ read:"9 menit",  
+ image:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Interaksi sosial adalah hubungan timbal balik antara individu, kelompok, atau keduanya yang memengaruhi tindakan dan kehidupan sosial.",  
+ sections:[  
+  {title:"Pengertian interaksi sosial",body:`<p>Interaksi sosial merupakan proses hubungan timbal balik yang terjadi ketika individu atau kelompok saling memengaruhi. Interaksi dapat berlangsung secara langsung maupun melalui media komunikasi.</p><p>Interaksi menjadi bagian penting dalam pembentukan kelompok, norma, nilai, lembaga sosial, dan kebudayaan.</p>`},  
+  {title:"Syarat interaksi sosial",body:`<p>Dua konsep yang sering digunakan untuk menjelaskan syarat interaksi sosial adalah kontak sosial dan komunikasi. Kontak sosial berarti adanya hubungan atau keterhubungan antarpihak, sedangkan komunikasi melibatkan penyampaian dan penafsiran pesan.</p><p>Kontak tidak selalu harus berupa sentuhan fisik. Komunikasi melalui telepon atau media digital juga dapat membentuk interaksi sosial.</p>`},  
+  {title:"Bentuk kerja sama",body:`<p>Kerja sama terjadi ketika pihak-pihak melakukan tindakan bersama untuk mencapai tujuan tertentu. Contohnya adalah gotong royong, kegiatan kelompok, dan kerja tim.</p><p>Kerja sama dapat memperkuat solidaritas dan membantu kelompok menyelesaikan tugas yang sulit dilakukan sendiri.</p>`},  
+  {title:"Persaingan dan konflik",body:`<p>Persaingan terjadi ketika individu atau kelompok berusaha mencapai tujuan yang sama atau serupa melalui cara yang saling bersaing. Persaingan dapat berlangsung secara sehat jika mengikuti aturan yang adil.</p><p>Konflik muncul ketika terdapat pertentangan kepentingan, nilai, atau tujuan. Konflik dapat dikelola melalui dialog, negosiasi, mediasi, dan aturan bersama.</p>`},  
+  {title:"Pentingnya interaksi sosial",body:`<p>Interaksi sosial memungkinkan manusia belajar norma, membangun hubungan, bekerja sama, dan menyelesaikan masalah. Kualitas interaksi dapat memengaruhi kehidupan keluarga, sekolah, lingkungan, dan masyarakat luas.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"memori-manusia",  
+ title:"Memori Manusia dan Proses Mengingat",  
+ subject:"psikologi",  
+ level:"Dasar–Menengah",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Memori adalah proses psikologis yang memungkinkan manusia menyimpan, mempertahankan, dan mengambil kembali informasi.",  
+ sections:[  
+  {title:"Pengertian memori",body:`<p>Memori merupakan serangkaian proses yang berkaitan dengan pengkodean informasi, penyimpanan, dan pengambilan kembali. Memori membantu manusia belajar dari pengalaman dan menggunakan pengetahuan dalam kehidupan sehari-hari.</p><p>Mengingat bukan seperti memutar rekaman sempurna. Ingatan dapat dipengaruhi perhatian, konteks, pengetahuan sebelumnya, dan proses rekonstruksi.</p>`},  
+  {title:"Memori sensorik",body:`<p>Memori sensorik mempertahankan informasi indrawi dalam waktu sangat singkat. Sistem ini membantu otak memproses aliran informasi dari penglihatan, pendengaran, dan indera lainnya.</p>`},  
+  {title:"Memori kerja dan jangka pendek",body:`<p>Memori kerja merupakan sistem yang memungkinkan informasi dipertahankan dan dimanipulasi sementara saat seseorang melakukan tugas kognitif. Contohnya adalah mengingat angka sambil melakukan perhitungan mental.</p><p>Memori kerja memiliki kapasitas terbatas dan dipengaruhi oleh kompleksitas tugas, perhatian, serta pengetahuan yang telah dimiliki.</p>`},  
+  {title:"Memori jangka panjang",body:`<p>Memori jangka panjang dapat mempertahankan informasi dalam waktu lama. Memori ini mencakup pengetahuan dan pengalaman yang dapat diakses kembali.</p><p>Memori deklaratif mencakup fakta dan peristiwa yang dapat dijelaskan secara sadar. Memori nondeklaratif mencakup keterampilan dan bentuk pembelajaran lain yang tidak selalu memerlukan ingatan sadar.</p>`},  
+  {title:"Belajar dan mengingat",body:`<p>Belajar secara bertahap, latihan pengambilan kembali informasi, tidur yang cukup, dan pengulangan yang tersebar dapat membantu pembelajaran. Membaca ulang saja tidak selalu cukup; mencoba menjelaskan kembali materi dengan kata-kata sendiri dapat membantu menguji pemahaman.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"logika",  
+ title:"Logika: Dasar Penalaran yang Sistematis",  
+ subject:"filsafat",  
+ level:"Dasar",  
+ read:"9 menit",  
+ image:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Logika adalah kajian tentang bentuk penalaran dan hubungan antara premis dengan kesimpulan.",  
+ sections:[  
+  {title:"Pengertian logika",body:`<p>Logika mempelajari prinsip dan metode penalaran yang benar. Logika membantu menilai apakah suatu kesimpulan mengikuti premis yang diberikan berdasarkan aturan inferensi tertentu.</p><p>Logika tidak otomatis menentukan apakah semua premis benar. Suatu argumen dapat valid secara bentuk, tetapi tetap tidak kokoh jika premisnya salah atau tidak dapat dipertanggungjawabkan.</p>`},  
+  {title:"Premis dan kesimpulan",body:`<p>Premis adalah pernyataan yang digunakan sebagai dasar penalaran. Kesimpulan adalah pernyataan yang didukung oleh premis.</p><p>Contoh: Semua manusia membutuhkan air. Rina adalah manusia. Maka, Rina membutuhkan air. Bentuk ini merupakan contoh penalaran deduktif yang sederhana.</p>`},  
+  {title:"Deduksi dan induksi",body:`<p>Penalaran deduktif bergerak dari premis umum menuju kesimpulan yang mengikuti secara logis. Jika argumen valid dan seluruh premis benar, kesimpulannya harus benar.</p><p>Penalaran induktif menggunakan pengamatan atau contoh untuk membangun kesimpulan yang bersifat kemungkinan. Kesimpulan induktif dapat kuat atau lemah, tetapi tidak memiliki kepastian logis yang sama seperti deduksi valid.</p>`},  
+  {title:"Kekeliruan berpikir",body:`<p>Kekeliruan berpikir atau fallacy merupakan kesalahan dalam penalaran. Contohnya adalah menyerang pribadi lawan bicara alih-alih membahas argumennya, atau menganggap sesuatu benar hanya karena banyak orang mempercayainya.</p><p>Mengenali kekeliruan membantu seseorang mengevaluasi informasi secara lebih kritis dan berdiskusi dengan lebih baik.</p>`},  
+  {title:"Penerapan logika",body:`<p>Logika digunakan dalam matematika, ilmu komputer, filsafat, hukum, sains, dan kehidupan sehari-hari. Kemampuan menilai alasan dan bukti membantu seseorang membedakan klaim yang didukung argumen dari klaim yang hanya berupa pendapat.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"ekosistem",  
+ title:"Ekosistem dan Hubungan Antarorganisme",  
+ subject:"lingkungan",  
+ level:"Dasar",  
+ read:"10 menit",  
+ image:"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Ekosistem merupakan sistem yang mencakup komunitas makhluk hidup dan lingkungan fisiknya yang saling berinteraksi.",  
+ sections:[  
+  {title:"Pengertian ekosistem",body:`<p>Ekosistem terdiri atas komponen biotik dan abiotik yang saling berhubungan. Komponen biotik mencakup tumbuhan, hewan, jamur, bakteri, dan organisme lain. Komponen abiotik mencakup air, cahaya, suhu, tanah, dan unsur kimia.</p>`},  
+  {title:"Produsen, konsumen, dan pengurai",body:`<p>Produsen seperti tumbuhan dan alga dapat membentuk senyawa organik dari sumber anorganik dengan menggunakan energi. Konsumen memperoleh energi dengan memakan organisme lain atau bahan organik.</p><p>Pengurai membantu memecah sisa organisme dan mengembalikan unsur hara ke lingkungan. Penguraian penting bagi daur materi dalam ekosistem.</p>`},  
+  {title:"Rantai dan jaring-jaring makanan",body:`<p>Rantai makanan menggambarkan jalur perpindahan energi melalui hubungan makan dan dimakan. Dalam ekosistem nyata, banyak rantai makanan saling terhubung membentuk jaring-jaring makanan.</p><p>Energi mengalir melalui tingkat trofik dan sebagian besar digunakan dalam proses kehidupan atau dilepaskan sebagai panas. Karena itu, energi yang tersedia umumnya berkurang pada tingkat trofik yang lebih tinggi.</p>`},  
+  {title:"Daur materi",body:`<p>Materi seperti karbon, nitrogen, dan air bergerak melalui lingkungan dan organisme dalam siklus biogeokimia. Tidak seperti energi yang mengalir satu arah melalui ekosistem, unsur materi dapat didaur ulang.</p>`},  
+  {title:"Keseimbangan ekosistem",body:`<p>Ekosistem mengalami perubahan secara alami maupun akibat aktivitas manusia. Perubahan penggunaan lahan, polusi, perubahan iklim, dan masuknya spesies invasif dapat memengaruhi struktur serta fungsi ekosistem.</p><p>Konservasi dan pengelolaan sumber daya yang bertanggung jawab membantu menjaga keanekaragaman hayati dan layanan ekosistem.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"seni-rupa",  
+ title:"Seni Rupa: Unsur, Prinsip, dan Ekspresi",  
+ subject:"seni",  
+ level:"Dasar",  
+ read:"9 menit",  
+ image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Seni rupa merupakan bentuk ekspresi visual yang menggunakan unsur rupa dan prinsip pengorganisasian untuk menyampaikan gagasan, pengalaman, atau nilai estetis.",  
+ sections:[  
+  {title:"Pengertian seni rupa",body:`<p>Seni rupa adalah bidang seni yang hasilnya dapat dinikmati terutama melalui penglihatan dan, pada karya tertentu, juga melalui pengalaman ruang atau sentuhan. Karya seni rupa dapat berbentuk dua dimensi maupun tiga dimensi.</p>`},  
+  {title:"Unsur seni rupa",body:`<p>Unsur seni rupa antara lain titik, garis, bidang, bentuk, ruang, warna, tekstur, dan gelap terang. Unsur-unsur tersebut menjadi bahan dasar untuk membangun komposisi visual.</p><p>Garis dapat membentuk kontur dan arah. Warna dapat membangun suasana dan kontras. Tekstur memberi kesan permukaan, sedangkan ruang membantu membentuk kedalaman.</p>`},  
+  {title:"Prinsip seni rupa",body:`<p>Prinsip pengorganisasian karya mencakup keseimbangan, kesatuan, irama, proporsi, penekanan, harmoni, dan kontras. Prinsip tersebut membantu seniman menyusun unsur visual agar saling berhubungan.</p>`},  
+  {title:"Dua dimensi dan tiga dimensi",body:`<p>Karya dua dimensi memiliki panjang dan lebar, misalnya gambar, lukisan, dan poster. Karya tiga dimensi memiliki panjang, lebar, dan tinggi atau volume, misalnya patung, keramik, dan instalasi.</p>`},  
+  {title:"Seni dan budaya",body:`<p>Karya seni dapat mencerminkan pengalaman, sejarah, identitas, dan nilai masyarakat. Penafsiran karya seni juga dipengaruhi konteks budaya, zaman, teknik, serta tujuan penciptaannya.</p>`}  
+ ]  
+},  
+  
+{  
+ id:"kesehatan-tubuh",  
+ title:"Sistem Organ Tubuh Manusia",  
+ subject:"kesehatan",  
+ level:"Dasar",  
+ read:"11 menit",  
+ image:"https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1100&q=85",  
+ lead:"Tubuh manusia tersusun atas berbagai sistem organ yang bekerja bersama untuk mempertahankan kehidupan dan menjaga kestabilan kondisi internal.",  
+ sections:[  
+  {title:"Organisasi tubuh manusia",body:`<p>Organisasi tubuh manusia dapat dipahami melalui tingkatan sel, jaringan, organ, sistem organ, dan organisme. Sel-sel sejenis dapat membentuk jaringan, beberapa jaringan membentuk organ, dan organ bekerja sama dalam sistem organ.</p>`},  
+  {title:"Sistem pencernaan",body:`<p>Sistem pencernaan memproses makanan menjadi molekul yang dapat diserap tubuh. Prosesnya melibatkan mulut, kerongkongan, lambung, usus halus, usus besar, serta organ pendukung seperti hati dan pankreas.</p><p>Pencernaan mekanis memecah makanan secara fisik, sedangkan pencernaan kimiawi menggunakan enzim dan zat lain untuk memecah molekul makanan.</p>`},  
+  {title:"Sistem pernapasan",body:`<p>Sistem pernapasan memungkinkan pertukaran gas antara tubuh dan lingkungan. Udara masuk melalui saluran pernapasan menuju paru-paru. Di alveolus, oksigen berdifusi ke darah dan karbon dioksida berdifusi dari darah ke udara untuk dikeluarkan.</p>`},  
+  {title:"Sistem peredaran darah",body:`<p>Sistem peredaran darah terdiri atas jantung, darah, dan pembuluh darah. Jantung memompa darah untuk mengangkut oksigen, nutrisi, hormon, serta membawa zat sisa menuju organ yang memproses atau mengeluarkannya.</p>`},  
+  {title:"Sistem saraf dan koordinasi",body:`<p>Sistem saraf menerima informasi, memprosesnya, dan mengoordinasikan respons tubuh. Otak, sumsum tulang belakang, dan saraf perifer bekerja bersama dalam pengendalian gerak, indra, serta fungsi tubuh lainnya.</p>`},  
+  {title:"Kerja sama antarsistem",body:`<p>Sistem organ tidak bekerja sendiri. Saat seseorang berolahraga, sistem otot membutuhkan lebih banyak energi dan oksigen. Sistem pernapasan serta peredaran darah menyesuaikan kerja untuk memenuhi kebutuhan tersebut.</p><p>Kerja sama ini membantu menjaga homeostasis, yaitu kestabilan kondisi internal tubuh dalam menghadapi perubahan lingkungan.</p>`}  
+ ]  
+}  
+  
+];  
+  
+  
+/* ==========================================  
+   3. FUNGSI DASAR WEBSITE  
+========================================== */  
+  
+const $ = id => document.getElementById(id);  
+  
+function escapeHTML(value) {  
+ return String(value).replace(/[&<>"']/g, char => ({  
+  "&":"&amp;","<":"&lt;",">":"&gt;",  
+  '"':"&quot;","'":"&#039;"  
+ }[char]));  
+}  
+  
+function subjectById(id) {  
+ return subjects.find(s => s.id === id);  
+}  
+  
+function articleById(id) {  
+ return articles.find(a => a.id === id);  
+}  
+  
+function notify(message) {  
+ const toast=$("toast");  
+ toast.textContent=message;  
+ toast.classList.add("show");  
+ clearTimeout(notify.timer);  
+ notify.timer=setTimeout(()=>toast.classList.remove("show"),2400);  
+}  
+  
+function setPage(pageId) {  
+ document.querySelectorAll(".page-view").forEach(p=>{  
+  p.classList.remove("active");  
+ });  
+ const page=$(pageId);  
+ if(page) page.classList.add("active");  
+ window.scrollTo({top:0,behavior:"smooth"});  
+ $("navLinks").classList.remove("open");  
+}  
+  
+function goHome() {  
+ setPage("homePage");  
+ history.pushState({page:"home"},"","#home");  
+}  
+  
+function showCategories() {  
+ renderCategories("allCategories");  
+ setPage("categoryPage");  
+ history.pushState({page:"categories"},"","#bidang-ilmu");  
+}  
+  
+function showAbout() {  
+ setPage("aboutPage");  
+ history.pushState({page:"about"},"","#tentang");  
+}  
+  
+function showAllArticles(filter="all") {  
+ renderFilters(filter);  
+ renderAllArticles(filter);  
+ setPage("articlesPage");  
+ history.pushState({page:"articles"},"","#artikel");  
+}  
+  
+function showSubject(id) {  
+ const s=subjectById(id);  
+ if(!s) return;  
+ $("subjectTitle").textContent=s.name;  
+ $("subjectDescription").textContent=s.description;  
+ $("subjectBreadcrumb").textContent="Beranda / Bidang ilmu / "+s.name;  
+ const list=articles.filter(a=>a.subject===id);  
+ $("subjectArticles").innerHTML=list.length  
+  ?list.map(articleCard).join("")  
+  :'<div class="empty">Belum ada materi pada bidang ini.</div>';  
+ setPage("subjectPage");  
+ history.pushState({page:"subject",id},"","#bidang-"+id);  
+}  
+  
+function showBookmarks() {  
+ const saved=getSaved();  
+ const list=articles.filter(a=>saved.includes(a.id));  
+ $("savedArticles").innerHTML=list.length  
+  ?list.map(articleCard).join("")  
+  :'<div class="empty">Belum ada artikel tersimpan. Buka artikel dan tekan tombol Simpan Materi.</div>';  
+ setPage("bookmarksPage");  
+ history.pushState({page:"bookmarks"},"","#tersimpan");  
+}  
+  
+  
+/* ==========================================  
+   4. KARTU BIDANG ILMU DAN ARTIKEL  
+========================================== */  
+  
+function categoryCard(s) {  
+ const count=articles.filter(a=>a.subject===s.id).length;  
+ return `  
+ <button class="category-card" onclick="showSubject('${s.id}')">  
+  <div class="category-icon">${escapeHTML(s.icon)}</div>  
+  <h3>${escapeHTML(s.name)}</h3>  
+  <p>${escapeHTML(s.description)}</p>  
+  <div class="category-count">${count} materi tersedia →</div>  
+ </button>`;  
+}  
+  
+function articleCard(a) {  
+ const s=subjectById(a.subject);  
+ return `  
+ <article class="article-card" onclick="openArticle('${a.id}')">  
+  <div class="article-image">  
+   <img src="${escapeHTML(a.image)}" alt="${escapeHTML(a.title)}" loading="lazy"  
+   onerror="this.src='https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=75'">  
+  </div>  
+  <div class="article-content">  
+   <span class="article-tag">${escapeHTML(s?s.name:"Pengetahuan")}</span>  
+   <h3>${escapeHTML(a.title)}</h3>  
+   <p>${escapeHTML(a.lead)}</p>  
+   <div class="article-meta">  
+    <span>${escapeHTML(a.level)}</span>  
+    <span>${escapeHTML(a.read)}</span>  
+   </div>  
+  </div>  
+ </article>`;  
+}  
+  
+function renderCategories(target) {  
+ $(target).innerHTML=subjects.map(categoryCard).join("");  
+}  
+  
+function renderFeatured() {  
+ $("featuredArticles").innerHTML=articles.slice(0,6).map(articleCard).join("");  
+}  
+  
+function renderFilters(active) {  
+ const filters=[  
+  {id:"all",name:"Semua"},  
+  ...subjects.map(s=>({id:s.id,name:s.name}))  
+ ];  
+ $("articleFilters").innerHTML=filters.map(f=>`  
+  <button class="filter-btn ${active===f.id?"active":""}"  
+  onclick="showAllArticles('${f.id}')">${escapeHTML(f.name)}</button>  
+ `).join("");  
+}  
+  
+function renderAllArticles(filter) {  
+ const list=filter==="all"  
+  ?articles  
+  :articles.filter(a=>a.subject===filter);  
+ $("allArticles").innerHTML=list.length  
+  ?list.map(articleCard).join("")  
+  :'<div class="empty">Belum ada materi dalam kategori ini.</div>';  
+}  
+  
+  
+/* ==========================================  
+   5. MEMBACA ARTIKEL  
+========================================== */  
+  
+function openArticle(id) {  
+ const a=articleById(id);  
+ if(!a) return;  
+ const s=subjectById(a.subject);  
+  
+ $("readerCategory").textContent=s?s.name:"Pengetahuan";  
+ $("readerTag").textContent=s?s.name:"Pengetahuan";  
+ $("readerTitle").textContent=a.title;  
+ $("readerLead").textContent=a.lead;  
+ $("readerImage").src=a.image;  
+ $("readerImage").alt=a.title;  
+  
+ $("readerBody").innerHTML=a.sections.map((section,index)=>`  
+  <section id="section-${index}">  
+   <h2>${escapeHTML(section.title)}</h2>  
+   ${section.body}  
+  </section>  
+ `).join("");  
+  
+ $("tableContents").innerHTML=a.sections.map((section,index)=>`  
+  <a href="#section-${index}" onclick="scrollToSection(${index});return false">  
+   ${index+1}. ${escapeHTML(section.title)}  
+  </a>  
+ `).join("");  
+  
+ const saved=getSaved();  
+ $("bookmarkBtn").textContent=saved.includes(id)  
+  ?"★ Hapus dari tersimpan"  
+  :"☆ Simpan materi";  
+  
+ $("bookmarkBtn").onclick=()=>toggleBookmark(id);  
+  
+ const related=articles.filter(x=>x.subject===a.subject&&x.id!==a.id).slice(0,3);  
+ $("relatedArticles").innerHTML=related.length  
+  ?related.map(articleCard).join("")  
+  :'<p style="color:var(--muted)">Belum ada artikel terkait.</p>';  
+  
+ setPage("readerPage");  
+ history.pushState({page:"reader",id},"","#materi-"+id);  
+}  
+  
+function scrollToSection(index) {  
+ const el=$("section-"+index);  
+ if(el) el.scrollIntoView({behavior:"smooth"});  
+}  
+  
+async function shareArticle() {  
+ const title=$("readerTitle").textContent;  
+ const url=location.href;  
+ if(navigator.share) {  
+  try {await navigator.share({title,url});}  
+  catch(e) {}  
+ } else {  
+  try {  
+   await navigator.clipboard.writeText(url);  
+   notify("Tautan artikel berhasil disalin.");  
+  } catch(e) {  
+   notify("Salin alamat halaman melalui browser.");  
+  }  
+ }  
+}  
+  
+  
+/* ==========================================  
+   6. SISTEM PENCARIAN  
+========================================== */  
+  
+function performSearch() {  
+ const query=$("mainSearch").value.trim().toLowerCase();  
+ if(!query) {  
+  notify("Masukkan kata kunci terlebih dahulu.");  
+  return;  
+ }  
+  
+ const results=articles.filter(a=>{  
+  const s=subjectById(a.subject);  
+  const text=[  
+   a.title,a.lead,a.level,  
+   s?s.name:"",  
+   ...a.sections.map(x=>x.title+" "+x.body.replace(/<[^>]*>/g," "))  
+  ].join(" ").toLowerCase();  
+  
+  return text.includes(query);  
+ });  
+  
+ const box=$("searchResults");  
+ box.classList.remove("hidden");  
+  
+ box.innerHTML=`  
+  <div class="result-heading">  
+   ${results.length} hasil ditemukan untuk "${escapeHTML(query)}"  
+  </div>  
+  ${results.length  
+   ?'<div class="article-grid">'+results.map(articleCard).join("")+'</div>'  
+   :'<div class="empty">Tidak ditemukan materi yang cocok. Coba kata kunci lain.</div>'}  
+ `;  
+  
+ box.scrollIntoView({behavior:"smooth",block:"start"});  
+}  
+  
+function focusSearch() {  
+ $("mainSearch").focus();  
+ $("mainSearchBox").scrollIntoView({behavior:"smooth",block:"center"});  
+}  
+  
+$("mainSearch").addEventListener("keydown",event=>{  
+ if(event.key==="Enter") performSearch();  
+});  
+  
+$("mainSearch").addEventListener("input",()=>{  
+ if(!$("mainSearch").value.trim()) {  
+  $("searchResults").classList.add("hidden");  
+ }  
+});  
+  
+  
+/* ==========================================  
+   7. BOOKMARK / MATERI TERSIMPAN  
+========================================== */  
+  
+function getSaved() {  
+ try {  
+  return JSON.parse(localStorage.getItem("chafana_saved")||"[]");  
+ } catch(e) {  
+  return [];  
+ }  
+}  
+  
+function toggleBookmark(id) {  
+ let saved=getSaved();  
+ if(saved.includes(id)) {  
+  saved=saved.filter(x=>x!==id);  
+  notify("Materi dihapus dari daftar tersimpan.");  
+ } else {  
+  saved.push(id);  
+  notify("Materi berhasil disimpan.");  
+ }  
+ localStorage.setItem("chafana_saved",JSON.stringify(saved));  
+ $("bookmarkBtn").textContent=saved.includes(id)  
+  ?"★ Hapus dari tersimpan"  
+  :"☆ Simpan materi";  
+}  
+  
+  
+/* ==========================================  
+   8. MODE GELAP  
+========================================== */  
+  
+function applyTheme(theme) {  
+ document.body.classList.toggle("dark",theme==="dark");  
+ $("themeBtn").textContent=theme==="dark"?"☀":"☾";  
+ localStorage.setItem("chafana_theme",theme);  
+}  
+  
+applyTheme(localStorage.getItem("chafana_theme")||"light");  
+  
+$("themeBtn").addEventListener("click",()=>{  
+ const dark=document.body.classList.contains("dark");  
+ applyTheme(dark?"light":"dark");  
+});  
+  
+  
+/* ==========================================  
+   9. NAVIGASI DAN MENU HP  
+========================================== */  
+  
+$("menuBtn").addEventListener("click",()=>{  
+ $("navLinks").classList.toggle("open");  
+});  
+  
+window.addEventListener("popstate",()=>{  
+ const hash=location.hash;  
+ if(hash.startsWith("#materi-")) {  
+  openArticle(hash.replace("#materi-",""));  
+ } else if(hash.startsWith("#bidang-")) {  
+  showSubject(hash.replace("#bidang-",""));  
+ } else if(hash==="#artikel") {  
+  showAllArticles();  
+ } else if(hash==="#bidang-ilmu") {  
+  showCategories();  
+ } else if(hash==="#tentang") {  
+  showAbout();  
+ } else if(hash==="#tersimpan") {  
+  showBookmarks();  
+ } else {  
+  setPage("homePage");  
+ }  
+});  
+  
+  
+/* ==========================================  
+   10. INISIALISASI WEBSITE  
+========================================== */  
+  
+function initialize() {  
+ renderCategories("homeCategories");  
+ renderFeatured();  
+ $("year").textContent=new Date().getFullYear();  
+}  
+  
+initialize();  
+  
+</script>  </body>  
+</html>  
