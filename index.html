@@ -382,14 +382,8 @@ const found=lessons.filter(l=>(l.title+" "+l.category+" "+l.desc).toLowerCase().
 showPage(`<div class="tag">Hasil pencarian</div><h1>Pencarian materi</h1><p>Hasil untuk: "${q}"</p>
 ${found.length?found.map(l=>`<div class="article" style="margin:18px 0"><div class="article-body"><small>${l.category}</small><h3>${l.title}</h3><p>${l.desc}</p><button class="read" onclick="openLesson('${l.id}')">Baca materi →</button></div></div>`).join(""):`<div class="empty">Belum ditemukan materi yang cocok. Coba kata kunci lain.</div>`}`);
 }
-  window.home = home;
-window.showCategories = showCategories;
-window.toggleMenu = toggleMenu;
-window.about = about;
-window.openLesson = openLesson;
-window.openCategory = openCategory;
-window.searchMaterial = searchMaterial;
-
+  alert("JavaScript Chafana berhasil dijalankan!");
+  
 render();
 </script>
 </body>
