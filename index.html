@@ -3,23 +3,22 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>Chafana — Learn. Explore. Grow.</title>
-<meta name="description" content="Chafana International — platform ilmu pengetahuan dan informasi dunia.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#197653">
+<meta name="description" content="OneEducation — platform pendidikan, pengetahuan, dan informasi dunia.">
+<title>OneEducation — Learn. Explore. Grow.</title>
 
 <style>
 :root{
  --green:#197653;
  --green2:#e9f4ed;
- --pink:#e45c91;
- --pink2:#fbedf3;
- --bg:#f7f9f8;
- --surface:#ffffff;
+ --green3:#cce6d5;
+ --bg:#f7faf8;
+ --surface:#fff;
  --text:#202923;
  --muted:#78847d;
- --border:#e5ebe7;
- --shadow:0 8px 30px #193d2710;
+ --border:#e2eae4;
+ --shadow:0 8px 28px #193d2710;
 }
 body.dark{
  --bg:#111713;
@@ -28,79 +27,74 @@ body.dark{
  --muted:#a2b0a6;
  --border:#2b3930;
  --green2:#20372a;
- --pink2:#382331;
- --shadow:0 8px 30px #0003;
+ --green3:#31543c;
+ --shadow:0 8px 28px #0003;
 }
 *{box-sizing:border-box}
 body{
  margin:0;background:var(--bg);color:var(--text);
  font-family:Arial,Helvetica,sans-serif;
  font-size:13px;line-height:1.65;
- transition:background .2s,color .2s
+ transition:.2s;
 }
-button,select{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 a{color:var(--green)}
 .header{
- height:68px;background:var(--surface);
+ min-height:68px;background:var(--surface);
  border-bottom:1px solid var(--border);
  display:flex;align-items:center;justify-content:space-between;
- padding:0 5%;position:sticky;top:0;z-index:20
+ gap:15px;padding:10px 5%;position:sticky;top:0;z-index:20;
 }
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
 .logo{
- width:36px;height:36px;border-radius:12px;
- background:linear-gradient(135deg,var(--green) 0 50%,var(--pink) 50%);
- display:grid;place-items:center;color:white;font-weight:900;font-size:19px
+ width:38px;height:38px;border-radius:11px;
+ background:var(--green);display:grid;place-items:center;
+ color:white;font-weight:900;font-size:22px;
 }
-.brandname{font-size:20px;font-weight:800;letter-spacing:-1px}
-.brandname span:first-child{color:var(--green)}
-.brandname span:last-child{color:var(--pink)}
-.nav{display:flex;align-items:center;gap:22px}
+.brandname{font-size:19px;font-weight:800;letter-spacing:-.7px}
+.brandname span{color:var(--green)}
+.nav{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
 .nav button,.iconbtn{
- border:0;background:none;color:var(--text);font-size:12px
+ border:0;background:none;color:var(--text);font-size:12px;
 }
-.nav button:hover{color:var(--pink)}
-.header-right{display:flex;align-items:center;gap:10px}
+.nav button:hover{color:var(--green)}
+.header-right{display:flex;align-items:center;gap:8px}
 .iconbtn{
- width:34px;height:34px;border:1px solid var(--border);
- border-radius:9px;background:var(--surface)
+ width:35px;height:35px;border:1px solid var(--border);
+ border-radius:9px;background:var(--surface);
 }
-select{
- padding:8px 10px;border:1px solid var(--border);
- background:var(--surface);color:var(--text);border-radius:8px
-}
-main{max-width:1180px;margin:auto;padding:28px 22px}
+main{max-width:1180px;margin:auto;padding:26px 20px}
 .hero{
- min-height:330px;border-radius:18px;overflow:hidden;
+ min-height:340px;border-radius:18px;overflow:hidden;
  display:flex;align-items:center;position:relative;
- background:#163d2b;color:white;padding:42px;
+ background:#123c2a;color:white;padding:42px;
 }
 .hero:before{
  content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,#102b20ed,#102b20a8 58%,#102b2040),
- url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400") center/cover
+ background:linear-gradient(90deg,#102b20ed,#102b20a8 65%,#102b2040),
+ url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1400") center/cover;
 }
-.hero-content{position:relative;max-width:580px}
+.hero-content{position:relative;max-width:590px}
 .eyebrow{
- color:#f3a5c5;text-transform:uppercase;
- letter-spacing:2px;font-size:10px;font-weight:bold
+ color:#b9e6c8;text-transform:uppercase;
+ letter-spacing:2px;font-size:10px;font-weight:bold;
 }
 .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}
 .hero p{color:#e0eee5;max-width:490px}
 .primary{
  border:0;border-radius:8px;padding:11px 17px;
- color:white;background:var(--green);font-weight:bold
+ color:white;background:var(--green);font-weight:bold;
 }
-.primary:hover{filter:brightness(1.1)}
+.primary:hover{filter:brightness(1.12)}
 .secondary{
  border:1px solid var(--border);background:var(--surface);
- color:var(--text);border-radius:8px;padding:9px 13px
+ color:var(--text);border-radius:8px;padding:9px 13px;
 }
 .section{margin-top:38px}
 .sectionhead{
  display:flex;justify-content:space-between;align-items:end;
- gap:12px;margin-bottom:16px
+ gap:12px;margin-bottom:16px;
 }
 .sectionhead h2{font-size:21px;margin:0;letter-spacing:-.5px}
 .sectionhead p{margin:3px 0 0;color:var(--muted);font-size:11px}
@@ -108,21 +102,21 @@ main{max-width:1180px;margin:auto;padding:28px 22px}
 .subject{
  background:var(--surface);border:1px solid var(--border);
  border-radius:12px;overflow:hidden;cursor:pointer;
- transition:transform .2s,border-color .2s
+ transition:.2s;
 }
 .subject:hover{transform:translateY(-3px);border-color:var(--green)}
-.subject img{width:100%;height:115px;object-fit:cover;display:block}
+.subject img{width:100%;height:120px;object-fit:cover;display:block}
 .subject-body{padding:13px}
 .subject h3{margin:0 0 4px;font-size:14px}
 .subject p{color:var(--muted);font-size:11px;margin:0}
 .tag{
  display:inline-block;color:var(--green);background:var(--green2);
- padding:3px 8px;border-radius:5px;font-size:10px;margin-top:9px
+ padding:3px 8px;border-radius:5px;font-size:10px;margin-top:9px;
 }
 .article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .article{
  background:var(--surface);border:1px solid var(--border);
- border-radius:12px;overflow:hidden;cursor:pointer
+ border-radius:12px;overflow:hidden;cursor:pointer;
 }
 .article img{width:100%;height:155px;object-fit:cover}
 .article-body{padding:14px}
@@ -132,29 +126,29 @@ main{max-width:1180px;margin:auto;padding:28px 22px}
 .newslist{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
 .news{
  background:var(--surface);border:1px solid var(--border);
- border-radius:11px;padding:16px
+ border-radius:11px;padding:16px;
 }
 .news h3{font-size:14px;margin:6px 0}
 .news p{font-size:11px;color:var(--muted)}
 .news a{font-size:11px;font-weight:bold;text-decoration:none}
 .panel{
  background:var(--surface);border:1px solid var(--border);
- border-radius:12px;padding:18px
+ border-radius:12px;padding:18px;
 }
 .region-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .region{
  border:1px solid var(--border);border-radius:10px;
- padding:18px;background:var(--surface);text-align:left;color:var(--text)
+ padding:18px;background:var(--surface);text-align:left;color:var(--text);
 }
 .region strong{font-size:17px;display:block}
 .region span{color:var(--muted);font-size:11px}
-.country-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.country-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .country{
  padding:10px;border:1px solid var(--border);
  border-radius:8px;background:var(--surface);color:var(--text);
- text-align:left;font-size:11px
+ text-align:left;font-size:11px;
 }
-.country:hover{border-color:var(--pink)}
+.country:hover{border-color:var(--green)}
 .detail{max-width:850px;margin:10px auto}
 .detail img{width:100%;max-height:390px;object-fit:cover;border-radius:12px}
 .detail h1{font-size:clamp(25px,4vw,36px);line-height:1.2}
@@ -163,29 +157,35 @@ main{max-width:1180px;margin:auto;padding:28px 22px}
 .detail .intro{font-size:15px;color:var(--muted)}
 .detailbox{
  background:var(--green2);border-left:3px solid var(--green);
- padding:15px;border-radius:6px;margin:18px 0
+ padding:15px;border-radius:6px;margin:18px 0;
 }
+.search{
+ width:100%;max-width:440px;padding:11px 13px;
+ border:1px solid var(--border);border-radius:8px;
+ background:var(--surface);color:var(--text);outline:none;
+}
+.search:focus{border-color:var(--green)}
 .footer{
  margin-top:55px;background:var(--surface);
  border-top:1px solid var(--border);padding:28px 5%;
- color:var(--muted);font-size:11px
+ color:var(--muted);font-size:11px;
 }
 .hidden{display:none!important}
 .back{margin-bottom:18px}
+.empty{padding:25px;text-align:center;color:var(--muted)}
 @media(max-width:800px){
  .grid{grid-template-columns:repeat(2,1fr)}
  .article-grid{grid-template-columns:repeat(2,1fr)}
  .nav{gap:9px}
  .nav button{font-size:10px}
- .header{padding:0 14px}
+ .header{padding:10px 14px;flex-wrap:wrap}
  .hero{padding:27px;min-height:290px}
  .country-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:520px){
- .header{height:auto;min-height:62px;flex-wrap:wrap;padding:10px 13px}
+ .header{min-height:62px}
  .nav{order:3;width:100%;justify-content:space-between;padding:8px 0 2px}
- .header-right{gap:5px}
- .brandname{font-size:18px}
+ .brandname{font-size:17px}
  main{padding:18px 13px}
  .hero{min-height:300px;padding:23px}
  .grid{gap:9px}
@@ -202,9 +202,10 @@ main{max-width:1180px;margin:auto;padding:28px 22px}
 <body>
 <header class="header">
  <a class="brand" href="#" onclick="home();return false">
-  <div class="logo">C</div>
-  <div class="brandname"><span>Cha</span><span>fana</span></div>
+  <div class="logo">O</div>
+  <div class="brandname"><span>One</span>Education</div>
  </a>
+
  <nav class="nav">
   <button onclick="home()">Beranda</button>
   <button onclick="showSubjects()">Bidang Ilmu</button>
@@ -212,91 +213,80 @@ main{max-width:1180px;margin:auto;padding:28px 22px}
   <button onclick="showRegions()">Dunia</button>
   <button onclick="showAbout()">Tentang</button>
  </nav>
+
  <div class="header-right">
-  <select id="language" onchange="changeLanguage()">
-   <option value="id">ID</option>
-   <option value="en">EN</option>
-  </select>
   <button class="iconbtn" onclick="toggleTheme()" title="Mode gelap">◐</button>
  </div>
 </header>
 
 <main>
- <section id="homePage">
-  <div class="hero">
-   <div class="hero-content">
-    <div class="eyebrow">Knowledge without borders</div>
-    <h1>Explore the world.<br>Understand everything.</h1>
-    <p>Jelajahi ilmu pengetahuan, pelajari berbagai negara, dan pahami perkembangan dunia melalui informasi yang terstruktur.</p>
-    <button class="primary" onclick="showSubjects()">Jelajahi bidang ilmu</button>
-   </div>
+<section id="homePage">
+ <div class="hero">
+  <div class="hero-content">
+   <div class="eyebrow">Knowledge without borders</div>
+   <h1>Explore the world.<br>Understand everything.</h1>
+   <p>Jelajahi ilmu pengetahuan, pelajari berbagai negara, dan pahami perkembangan dunia melalui informasi yang terstruktur.</p>
+   <button class="primary" onclick="showSubjects()">Jelajahi bidang ilmu</button>
   </div>
+ </div>
 
-  <section class="section">
-   <div class="sectionhead">
-    <div><h2>Bidang Ilmu</h2><p>Jelajahi berbagai cabang pengetahuan.</p></div>
-    <button class="secondary" onclick="showSubjects()">Lihat semua →</button>
-   </div>
-   <div class="grid" id="homeSubjects"></div>
-  </section>
-
-  <section class="section">
-   <div class="sectionhead">
-    <div><h2>Materi populer</h2><p>Pembahasan pilihan dari berbagai bidang.</p></div>
-   </div>
-   <div class="article-grid" id="popular"></div>
-  </section>
-
-  <section class="section">
-   <div class="sectionhead">
-    <div><h2>Berita internasional</h2><p>Informasi dan sumber dari berbagai lembaga resmi.</p></div>
-    <button class="secondary" onclick="showNews()">Semua berita →</button>
-   </div>
-   <div class="newslist" id="homeNews"></div>
-  </section>
-
-  <section class="section">
-   <div class="sectionhead">
-    <div><h2>Jelajahi dunia</h2><p>Pilih wilayah untuk menemukan negara.</p></div>
-   </div>
-   <div class="region-grid">
-    <button class="region" onclick="showCountries('Asia')"><strong>Asia</strong><span>Negara-negara kawasan Asia</span></button>
-    <button class="region" onclick="showCountries('Eropa')"><strong>Eropa</strong><span>Negara-negara kawasan Eropa</span></button>
-    <button class="region" onclick="showCountries('Amerika')"><strong>Amerika</strong><span>Negara-negara kawasan Amerika</span></button>
-   </div>
-  </section>
+ <section class="section">
+  <div class="sectionhead">
+   <div><h2>Bidang Ilmu</h2><p>Jelajahi berbagai cabang pengetahuan.</p></div>
+   <button class="secondary" onclick="showSubjects()">Lihat semua →</button>
+  </div>
+  <div class="grid" id="homeSubjects"></div>
  </section>
 
- <section id="otherPage" class="hidden"></section>
+ <section class="section">
+  <div class="sectionhead">
+   <div><h2>Materi populer</h2><p>Pembahasan pilihan dari berbagai bidang.</p></div>
+  </div>
+  <div class="article-grid" id="popular"></div>
+ </section>
+
+ <section class="section">
+  <div class="sectionhead">
+   <div><h2>Sumber informasi dunia</h2><p>Akses informasi dari lembaga resmi internasional.</p></div>
+   <button class="secondary" onclick="showNews()">Lihat semua →</button>
+  </div>
+  <div class="newslist" id="homeNews"></div>
+ </section>
+
+ <section class="section">
+  <div class="sectionhead">
+   <div><h2>Jelajahi dunia</h2><p>Pilih wilayah untuk menemukan negara.</p></div>
+  </div>
+  <div class="region-grid">
+   <button class="region" onclick="showCountries('Asia')"><strong>Asia</strong><span>Negara-negara kawasan Asia</span></button>
+   <button class="region" onclick="showCountries('Europe')"><strong>Eropa</strong><span>Negara-negara kawasan Eropa</span></button>
+   <button class="region" onclick="showCountries('Americas')"><strong>Amerika</strong><span>Negara-negara kawasan Amerika</span></button>
+   <button class="region" onclick="showCountries('Africa')"><strong>Afrika</strong><span>Negara-negara kawasan Afrika</span></button>
+   <button class="region" onclick="showCountries('Oceania')"><strong>Oseania</strong><span>Negara-negara kawasan Oseania</span></button>
+  </div>
+ </section>
+</section>
+
+<section id="otherPage" class="hidden"></section>
 </main>
 
 <footer class="footer">
- <div class="brandname"><span>Cha</span><span>fana</span></div>
+ <div class="brandname"><span>One</span>Education</div>
  <p>Learn. Explore. Grow.</p>
- <p>Chafana International — Platform ilmu pengetahuan dan informasi dunia.</p>
- <p>Informasi berita harus diperiksa melalui sumber resmi masing-masing lembaga.</p>
- <p>© 2026 Chafana. All rights reserved.</p>
+ <p>OneEducation — Platform ilmu pengetahuan dan informasi dunia.</p>
+ <p>Materi pendidikan disediakan untuk membantu proses belajar dan memperluas wawasan.</p>
+ <p>© 2026 OneEducation. All rights reserved.</p>
 </footer>
 
 <script>
-/* =====================================================
-   CHAFANA CONFIGURATION
-   Isi konfigurasi Supabase setelah membuat project.
-===================================================== */
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
-
-/* =====================================================
-   BIDANG ILMU
-===================================================== */
-const subjects = [
+const subjects=[
  {id:"matematika",name:"Matematika",desc:"Bilangan, pola, geometri dan pemecahan masalah.",img:"https://images.unsplash.com/photo-1509228468518-180dd4864904?w=700"},
  {id:"fisika",name:"Fisika",desc:"Energi, gerak, gaya dan hukum alam.",img:"https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?w=700"},
  {id:"kimia",name:"Kimia",desc:"Materi, unsur, senyawa dan reaksi.",img:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=700"},
  {id:"biologi",name:"Biologi",desc:"Kehidupan, organisme dan ekosistem.",img:"https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=700"},
  {id:"astronomi",name:"Astronomi",desc:"Planet, bintang dan alam semesta.",img:"https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=700"},
  {id:"geografi",name:"Geografi",desc:"Bumi, iklim, wilayah dan penduduk.",img:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=700"},
- {id:"sejarah",name:"Sejarah",desc:"Peradaban, perubahan dan peristiwa masa lalu.",img:"https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=700"},
+ {id:"sejarah",name:"Sejarah",desc:"Peradaban, perubahan dan masa lalu.",img:"https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=700"},
  {id:"teknologi",name:"Teknologi",desc:"Komputer, internet dan inovasi digital.",img:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=700"},
  {id:"bahasa",name:"Bahasa",desc:"Komunikasi, tata bahasa dan sastra.",img:"https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=700"},
  {id:"ekonomi",name:"Ekonomi",desc:"Produksi, distribusi dan kegiatan ekonomi.",img:"https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=700"},
@@ -304,211 +294,279 @@ const subjects = [
  {id:"sosial",name:"Ilmu Sosial",desc:"Masyarakat, budaya dan hubungan manusia.",img:"https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700"}
 ];
 
-/* =====================================================
-   MATERI AWAL
-   Setiap materi dapat dikembangkan menjadi artikel panjang.
-===================================================== */
-const lessons = [
-["matematika","Bilangan dan Operasi Dasar","Memahami bilangan dan operasi hitung sebagai dasar matematika.","Bilangan digunakan untuk menyatakan jumlah, urutan, ukuran, dan hubungan kuantitatif. Sistem bilangan yang umum digunakan adalah sistem desimal berbasis sepuluh.","Bilangan asli digunakan untuk menghitung benda. Bilangan bulat mencakup bilangan negatif, nol, dan positif. Bilangan rasional dapat dinyatakan sebagai pecahan dua bilangan bulat dengan penyebut bukan nol.","Penjumlahan menggabungkan nilai, pengurangan mencari selisih, perkalian merupakan penjumlahan berulang, dan pembagian membagi suatu nilai menjadi bagian yang sama.","Dalam kehidupan sehari-hari, operasi bilangan digunakan ketika menghitung uang, mengukur jarak, membaca waktu, dan membandingkan jumlah.","https://images.unsplash.com/photo-1509228468518-180dd4864904?w=900"],
-["matematika","Aljabar dan Variabel","Mengenal simbol untuk mewakili nilai yang belum diketahui.","Aljabar adalah cabang matematika yang menggunakan simbol dan huruf untuk menyatakan bilangan serta hubungan di antara bilangan tersebut.","Variabel adalah simbol yang mewakili suatu nilai. Konstanta memiliki nilai tetap, sedangkan koefisien merupakan faktor pengali variabel.","Contoh: 3x + 2 = 11. Kurangi kedua ruas dengan 2 sehingga 3x = 9. Bagi kedua ruas dengan 3 sehingga x = 3.","Aljabar membantu membuat model matematika dari masalah nyata, seperti menghitung biaya beberapa barang dengan harga yang sama.","https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=900"],
-["matematika","Geometri dan Bangun Datar","Mempelajari bentuk, ukuran, sudut, dan ruang.","Geometri mempelajari sifat bentuk dan hubungan spasial. Bangun datar memiliki dua dimensi, yaitu panjang dan lebar.","Segitiga memiliki tiga sisi. Persegi memiliki empat sisi sama panjang dan empat sudut siku-siku. Lingkaran terdiri dari titik-titik yang berjarak sama dari pusat.","Luas persegi adalah sisi dikalikan sisi. Luas persegi panjang adalah panjang dikalikan lebar. Luas segitiga adalah setengah hasil kali alas dan tinggi.","Geometri digunakan dalam arsitektur, desain, pemetaan, konstruksi, dan pengukuran benda.","https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=900"],
+const lessons=[
+["matematika","Bilangan dan Operasi Dasar","Bilangan digunakan untuk menyatakan jumlah, urutan, ukuran, dan hubungan kuantitatif. Sistem desimal menggunakan sepuluh simbol angka, yaitu 0 sampai 9.","Bilangan asli digunakan untuk menghitung. Bilangan bulat mencakup bilangan negatif, nol, dan positif. Bilangan rasional dapat ditulis sebagai pecahan dua bilangan bulat dengan penyebut bukan nol.","Penjumlahan menggabungkan nilai, pengurangan mencari selisih, perkalian merupakan penjumlahan berulang, dan pembagian membagi nilai menjadi bagian yang sama.","Operasi bilangan digunakan ketika menghitung uang, mengukur jarak, membaca waktu, dan membandingkan jumlah."],
+["matematika","Aljabar dan Variabel","Aljabar adalah cabang matematika yang menggunakan simbol dan huruf untuk menyatakan bilangan serta hubungan di antara bilangan tersebut.","Variabel mewakili nilai yang belum diketahui. Konstanta memiliki nilai tetap, sedangkan koefisien merupakan faktor pengali variabel.","Contoh: 3x + 2 = 11. Kurangi kedua ruas dengan 2 sehingga 3x = 9. Bagi kedua ruas dengan 3 sehingga x = 3.","Aljabar membantu membuat model matematika dari masalah nyata, seperti menghitung biaya beberapa barang."],
+["matematika","Geometri dan Bangun Datar","Geometri mempelajari bentuk, ukuran, sudut, dan hubungan ruang. Bangun datar memiliki dua dimensi, yaitu panjang dan lebar.","Segitiga memiliki tiga sisi. Persegi memiliki empat sisi sama panjang dan empat sudut siku-siku. Lingkaran memiliki titik-titik yang berjarak sama dari pusat.","Luas persegi adalah sisi dikalikan sisi. Luas persegi panjang adalah panjang dikalikan lebar. Luas segitiga adalah setengah alas dikalikan tinggi.","Geometri digunakan dalam arsitektur, desain, pemetaan, konstruksi, dan pengukuran."],
 
-["fisika","Gerak dan Kecepatan","Memahami perubahan posisi benda terhadap waktu.","Gerak adalah perubahan posisi suatu benda terhadap titik acuan selama selang waktu tertentu. Pengamatan gerak selalu melibatkan kerangka acuan.","Jarak merupakan panjang lintasan yang ditempuh. Perpindahan adalah perubahan posisi dari titik awal ke titik akhir dan memiliki arah.","Kelajuan rata-rata diperoleh dari jarak total dibagi waktu total. Kecepatan rata-rata menggunakan perpindahan dibagi waktu.","Konsep gerak digunakan dalam transportasi, olahraga, navigasi, dan analisis pergerakan benda.","https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=900"],
-["fisika","Gaya dan Hukum Newton","Mempelajari pengaruh gaya terhadap gerak benda.","Gaya merupakan interaksi yang dapat mengubah gerak atau bentuk benda. Gaya merupakan besaran vektor karena memiliki besar dan arah.","Hukum pertama Newton menjelaskan kelembaman. Hukum kedua menghubungkan resultan gaya, massa, dan percepatan. Hukum ketiga menjelaskan pasangan aksi dan reaksi.","Persamaan hukum kedua Newton adalah F = m × a. Jika massa 2 kg mengalami percepatan 3 m/s², resultan gayanya 6 newton.","Prinsip gaya digunakan untuk memahami kendaraan, mesin, olahraga, dan keselamatan bangunan.","https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900"],
-["fisika","Energi dan Perubahannya","Mengenal bentuk energi dan hukum kekekalannya.","Energi adalah kemampuan suatu sistem untuk melakukan usaha atau menyebabkan perubahan. Energi dapat muncul dalam berbagai bentuk.","Energi kinetik berkaitan dengan gerak, energi potensial berkaitan dengan posisi atau konfigurasi, dan energi termal berkaitan dengan gerakan mikroskopis partikel.","Energi dapat berpindah atau berubah bentuk. Dalam sistem tertutup, jumlah energi total tetap menurut hukum kekekalan energi.","Pembangkit listrik, peralatan rumah tangga, dan sistem transportasi memanfaatkan perubahan bentuk energi.","https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900"],
+["fisika","Gerak dan Kecepatan","Gerak adalah perubahan posisi suatu benda terhadap titik acuan selama selang waktu tertentu.","Jarak merupakan panjang lintasan. Perpindahan adalah perubahan posisi dari titik awal ke titik akhir dan memiliki arah.","Kelajuan rata-rata diperoleh dari jarak total dibagi waktu total. Kecepatan rata-rata menggunakan perpindahan dibagi waktu.","Konsep gerak digunakan dalam transportasi, olahraga, navigasi, dan analisis pergerakan benda."],
+["fisika","Gaya dan Hukum Newton","Gaya merupakan interaksi yang dapat mengubah gerak atau bentuk benda. Gaya memiliki besar dan arah.","Hukum pertama Newton menjelaskan kelembaman. Hukum kedua menghubungkan resultan gaya, massa, dan percepatan. Hukum ketiga menjelaskan pasangan aksi dan reaksi.","Persamaan hukum kedua Newton adalah F = m × a. Jika massa 2 kg mengalami percepatan 3 m/s², resultan gayanya 6 newton.","Prinsip gaya digunakan untuk memahami kendaraan, mesin, olahraga, dan keselamatan bangunan."],
+["fisika","Energi dan Perubahannya","Energi adalah kemampuan suatu sistem untuk melakukan usaha atau menyebabkan perubahan.","Energi kinetik berkaitan dengan gerak, energi potensial berkaitan dengan posisi, dan energi termal berkaitan dengan gerakan partikel.","Energi dapat berpindah atau berubah bentuk. Dalam sistem tertutup, jumlah energi total tetap menurut hukum kekekalan energi.","Pembangkit listrik, peralatan rumah tangga, dan transportasi memanfaatkan perubahan bentuk energi."],
 
-["kimia","Atom dan Struktur Materi","Memahami partikel penyusun unsur.","Atom adalah unit dasar suatu unsur yang mempertahankan identitas kimianya. Atom tersusun atas inti dan elektron.","Inti atom mengandung proton bermuatan positif dan neutron yang tidak bermuatan. Elektron bermuatan negatif berada pada daerah di sekitar inti.","Nomor atom menunjukkan jumlah proton. Nomor massa merupakan jumlah proton dan neutron pada suatu atom.","Konsep atom menjelaskan sifat unsur, pembentukan ikatan kimia, dan berbagai reaksi.","https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=900"],
-["kimia","Unsur dan Tabel Periodik","Mengenal pengelompokan unsur kimia.","Unsur adalah zat yang tersusun dari satu jenis atom berdasarkan jumlah protonnya. Unsur disusun dalam tabel periodik berdasarkan nomor atom.","Baris tabel periodik disebut periode, sedangkan kolom disebut golongan. Unsur dalam golongan yang sama sering memiliki kemiripan sifat kimia.","Tabel periodik membantu memperkirakan sifat unsur, seperti kecenderungan membentuk ion dan jenis ikatan.","Tabel periodik digunakan dalam penelitian, industri, kesehatan, dan pengembangan material.","https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=900"],
-["kimia","Reaksi Kimia","Memahami perubahan zat menjadi zat lain.","Reaksi kimia merupakan proses ketika zat awal atau reaktan berubah menjadi zat baru atau produk melalui penataan ulang atom.","Tanda reaksi dapat berupa perubahan warna, terbentuknya gas, endapan, atau perubahan energi. Namun, tanda tersebut perlu ditafsirkan bersama bukti lain.","Persamaan reaksi harus setara agar jumlah atom setiap unsur sama pada kedua sisi persamaan.","Reaksi kimia terjadi pada proses memasak, korosi, respirasi, dan pembuatan berbagai bahan.","https://images.unsplash.com/photo-1603126857599-f6e157fa2fe6?w=900"],
+["kimia","Atom dan Struktur Materi","Atom adalah unit dasar suatu unsur yang mempertahankan identitas kimianya. Atom tersusun atas inti dan elektron.","Inti atom mengandung proton bermuatan positif dan neutron yang tidak bermuatan. Elektron bermuatan negatif berada di sekitar inti.","Nomor atom menunjukkan jumlah proton. Nomor massa merupakan jumlah proton dan neutron.","Konsep atom menjelaskan sifat unsur, pembentukan ikatan kimia, dan berbagai reaksi."],
+["kimia","Unsur dan Tabel Periodik","Unsur adalah zat yang tersusun dari satu jenis atom berdasarkan jumlah protonnya.","Baris tabel periodik disebut periode, sedangkan kolom disebut golongan. Unsur dalam golongan yang sama sering memiliki kemiripan sifat.","Tabel periodik membantu memperkirakan sifat unsur, seperti kecenderungan membentuk ion dan jenis ikatan.","Tabel periodik digunakan dalam penelitian, industri, kesehatan, dan pengembangan material."],
+["kimia","Reaksi Kimia","Reaksi kimia merupakan proses ketika zat awal atau reaktan berubah menjadi zat baru atau produk.","Tanda reaksi dapat berupa perubahan warna, terbentuknya gas, endapan, atau perubahan energi. Tanda tersebut perlu ditafsirkan bersama bukti lain.","Persamaan reaksi harus setara agar jumlah atom setiap unsur sama pada kedua sisi persamaan.","Reaksi kimia terjadi pada proses memasak, korosi, respirasi, dan pembuatan berbagai bahan."],
 
-["biologi","Sel sebagai Unit Kehidupan","Mempelajari struktur dasar makhluk hidup.","Sel merupakan unit struktural dan fungsional dasar kehidupan. Semua organisme tersusun atas satu atau lebih sel.","Membran sel mengatur pertukaran zat. Sitoplasma menjadi tempat berbagai proses sel. Materi genetik menyimpan informasi biologis.","Sel prokariotik tidak memiliki inti bermembran, sedangkan sel eukariotik memiliki inti dan organel bermembran.","Pemahaman sel penting dalam kesehatan, genetika, pertanian, dan bioteknologi.","https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=900"],
-["biologi","Sistem Organ Manusia","Memahami kerja sama organ dalam tubuh.","Tubuh manusia memiliki sistem organ yang bekerja bersama menjaga kondisi internal agar tetap sesuai untuk kehidupan.","Sistem pernapasan melakukan pertukaran gas. Sistem peredaran darah mengangkut zat. Sistem pencernaan mengolah makanan menjadi zat yang dapat diserap.","Organ tidak bekerja sendiri. Kinerja tubuh bergantung pada koordinasi saraf, hormon, peredaran darah, dan sistem lainnya.","Materi ini membantu memahami kesehatan tubuh dan dasar ilmu kedokteran.","https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=900"],
-["biologi","Ekosistem dan Rantai Makanan","Mengenal hubungan organisme dengan lingkungannya.","Ekosistem merupakan kesatuan antara komunitas organisme dan lingkungan abiotiknya yang saling berinteraksi.","Produsen umumnya mengubah energi cahaya menjadi energi kimia. Konsumen memperoleh energi dengan memakan organisme lain. Pengurai menguraikan bahan organik.","Rantai makanan menunjukkan aliran energi melalui hubungan makan dan dimakan. Jaring-jaring makanan menggambarkan hubungan yang lebih kompleks.","Ekosistem membantu menjelaskan keanekaragaman hayati, keseimbangan alam, dan dampak perubahan lingkungan.","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"],
+["biologi","Sel sebagai Unit Kehidupan","Sel merupakan unit struktural dan fungsional dasar kehidupan. Semua organisme tersusun atas satu atau lebih sel.","Membran sel mengatur pertukaran zat. Sitoplasma menjadi tempat berbagai proses sel. Materi genetik menyimpan informasi biologis.","Sel prokariotik tidak memiliki inti bermembran, sedangkan sel eukariotik memiliki inti dan organel bermembran.","Pemahaman sel penting dalam kesehatan, genetika, pertanian, dan bioteknologi."],
+["biologi","Sistem Organ Manusia","Tubuh manusia memiliki sistem organ yang bekerja bersama menjaga kondisi internal agar sesuai untuk kehidupan.","Sistem pernapasan melakukan pertukaran gas. Sistem peredaran darah mengangkut zat. Sistem pencernaan mengolah makanan menjadi zat yang dapat diserap.","Organ tidak bekerja sendiri. Kinerja tubuh bergantung pada koordinasi saraf, hormon, peredaran darah, dan sistem lainnya.","Materi ini membantu memahami kesehatan tubuh dan dasar ilmu kedokteran."],
+["biologi","Ekosistem dan Rantai Makanan","Ekosistem merupakan kesatuan antara komunitas organisme dan lingkungan abiotiknya yang saling berinteraksi.","Produsen umumnya mengubah energi cahaya menjadi energi kimia. Konsumen memperoleh energi dengan memakan organisme lain. Pengurai menguraikan bahan organik.","Rantai makanan menunjukkan aliran energi melalui hubungan makan dan dimakan. Jaring-jaring makanan menggambarkan hubungan yang lebih kompleks.","Ekosistem membantu menjelaskan keseimbangan alam dan pentingnya pelestarian lingkungan."],
 
-["astronomi","Tata Surya","Mempelajari Matahari dan benda-benda yang mengitarinya.","Tata Surya merupakan sistem yang terikat oleh gravitasi Matahari. Sistem ini mencakup planet, satelit alami, asteroid, komet, dan benda kecil lainnya.","Delapan planet mengorbit Matahari. Planet dalam umumnya berbatu, sedangkan planet luar didominasi gas atau es.","Orbit planet dipengaruhi gravitasi dan gerak benda. Bumi memerlukan sekitar satu tahun untuk menyelesaikan satu orbit mengelilingi Matahari.","Penelitian tata surya membantu memahami asal-usul dan perkembangan sistem planet.","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900"],
-["astronomi","Bintang dan Galaksi","Mengenal objek besar di alam semesta.","Bintang merupakan objek astronomi yang menghasilkan energi melalui proses fusi nuklir di bagian intinya.","Warna bintang berkaitan dengan suhu permukaannya. Bintang memiliki ukuran, massa, usia, dan tingkat kecerlangan yang beragam.","Galaksi adalah sistem besar yang terdiri atas bintang, gas, debu, dan materi gelap yang terikat gravitasi.","Pengamatan bintang membantu astronom mempelajari evolusi alam semesta.","https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=900"],
-["astronomi","Gerhana Matahari dan Bulan","Memahami peristiwa bayangan dalam sistem Bumi-Bulan-Matahari.","Gerhana terjadi ketika posisi Matahari, Bumi, dan Bulan menghasilkan kondisi bayangan tertentu.","Gerhana Matahari terjadi ketika Bulan berada di antara Bumi dan Matahari. Gerhana Bulan terjadi ketika Bumi berada di antara Matahari dan Bulan.","Gerhana tidak terjadi setiap bulan karena bidang orbit Bulan miring terhadap bidang orbit Bumi mengelilingi Matahari.","Pengamatan gerhana membantu mempelajari orbit dan posisi benda langit. Pengamatan Matahari harus menggunakan perlindungan khusus yang sesuai.","https://images.unsplash.com/photo-1532693322450-2cb5c511067d?w=900"],
+["astronomi","Tata Surya","Tata Surya adalah sistem benda langit yang terikat oleh gravitasi Matahari.","Terdapat delapan planet utama yang mengorbit Matahari. Selain planet, Tata Surya memiliki satelit alami, asteroid, komet, dan benda kecil lainnya.","Planet dalam adalah Merkurius, Venus, Bumi, dan Mars. Planet luar adalah Jupiter, Saturnus, Uranus, dan Neptunus.","Penelitian Tata Surya membantu manusia memahami asal-usul dan perkembangan sistem planet."],
+["astronomi","Bintang dan Galaksi","Bintang adalah bola gas panas yang menghasilkan energi melalui proses fusi nuklir di bagian dalamnya.","Matahari merupakan bintang terdekat dari Bumi. Galaksi adalah kumpulan bintang, gas, debu, dan materi gelap yang terikat gravitasi.","Bintang memiliki ukuran, suhu, warna, dan tahap evolusi yang berbeda-beda.","Astronomi menggunakan cahaya dan pengamatan untuk mempelajari benda-benda jauh di alam semesta."],
+["astronomi","Bulan dan Gerhana","Bulan merupakan satelit alami Bumi yang memantulkan cahaya Matahari.","Fase Bulan berubah karena posisi relatif Matahari, Bumi, dan Bulan. Gerhana terjadi ketika ketiganya berada dalam susunan tertentu.","Gerhana Matahari terjadi ketika Bulan berada di antara Matahari dan Bumi. Gerhana Bulan terjadi ketika Bumi berada di antara Matahari dan Bulan.","Fenomena ini dipelajari dalam astronomi dan membantu memahami gerakan benda langit."],
 
-["geografi","Lapisan Bumi","Mengenal struktur bagian dalam planet Bumi.","Bumi memiliki struktur internal yang terdiri atas kerak, mantel, inti luar, dan inti dalam.","Kerak merupakan lapisan terluar. Mantel tersusun atas batuan padat yang dapat mengalir sangat lambat dalam skala geologi. Inti luar bersifat cair dan inti dalam padat.","Perbedaan sifat dan gerakan material di bagian dalam Bumi berperan dalam proses geologi dan pembentukan medan magnet.","Pengetahuan struktur Bumi membantu memahami gempa, gunung api, dan pembentukan permukaan planet.","https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=900"],
-["geografi","Cuaca dan Iklim","Memahami keadaan atmosfer dalam skala waktu berbeda.","Cuaca menggambarkan kondisi atmosfer dalam waktu relatif singkat, sedangkan iklim merupakan pola statistik cuaca dalam jangka panjang.","Suhu, tekanan udara, kelembapan, angin, dan curah hujan merupakan unsur penting pengamatan cuaca.","Iklim dipengaruhi lintang, ketinggian, jarak dari laut, arus laut, dan sirkulasi atmosfer.","Informasi cuaca dan iklim digunakan dalam pertanian, transportasi, kesehatan, dan perencanaan wilayah.","https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=900"],
-["geografi","Peta dan Koordinat","Mempelajari cara menggambarkan lokasi di permukaan Bumi.","Peta merupakan representasi permukaan Bumi atau sebagian wilayah pada bidang datar dengan skala tertentu.","Lintang menunjukkan posisi utara atau selatan dari khatulistiwa. Bujur menunjukkan posisi timur atau barat dari meridian utama.","Skala peta membandingkan jarak pada peta dengan jarak sebenarnya. Proyeksi peta mengubah permukaan lengkung menjadi bidang datar.","Peta digunakan untuk navigasi, perencanaan kota, mitigasi bencana, dan analisis geografis.","https://images.unsplash.com/photo-1524661135-423995f22d0b?w=900"],
+["geografi","Struktur Bumi","Bumi memiliki lapisan-lapisan dengan karakteristik fisik dan kimia yang berbeda.","Lapisan utama Bumi meliputi kerak, mantel, inti luar, dan inti dalam. Kerak merupakan lapisan terluar tempat manusia hidup.","Pergerakan lempeng tektonik berhubungan dengan gempa bumi, pembentukan pegunungan, dan aktivitas gunung api.","Pemahaman struktur Bumi membantu menjelaskan proses geologi dan perubahan permukaan planet."],
+["geografi","Iklim dan Cuaca","Cuaca menggambarkan kondisi atmosfer dalam waktu dan tempat tertentu, sedangkan iklim adalah pola cuaca jangka panjang.","Suhu, tekanan udara, kelembapan, angin, dan curah hujan merupakan unsur penting dalam pengamatan cuaca.","Iklim dipengaruhi oleh lintang, ketinggian, jarak dari laut, arus laut, dan kondisi geografis.","Informasi cuaca dan iklim digunakan dalam pertanian, transportasi, perencanaan kota, dan mitigasi bencana."],
+["geografi","Peta dan Koordinat","Peta adalah gambaran permukaan Bumi atau bagian tertentu yang diperkecil menggunakan skala.","Garis lintang menunjukkan posisi utara atau selatan dari khatulistiwa. Garis bujur menunjukkan posisi timur atau barat dari meridian utama.","Koordinat geografis menggunakan lintang dan bujur untuk menentukan lokasi suatu tempat.","Peta digunakan untuk navigasi, penelitian, perencanaan wilayah, dan memahami persebaran fenomena."],
 
-["sejarah","Peradaban Kuno","Mengenal perkembangan masyarakat awal.","Peradaban kuno berkembang melalui pembentukan permukiman, pertanian, pemerintahan, perdagangan, dan sistem pengetahuan.","Mesopotamia, Mesir, Lembah Indus, dan Tiongkok merupakan beberapa pusat peradaban awal yang memiliki perkembangan sosial dan budaya penting.","Sumber sejarah dapat berupa prasasti, artefak, bangunan, naskah, dan hasil penelitian arkeologi.","Kajian peradaban membantu memahami asal-usul lembaga sosial, teknologi, dan budaya manusia.","https://images.unsplash.com/photo-1461360370896-922624d12aa1?w=900"],
-["sejarah","Revolusi Industri","Mempelajari perubahan teknologi dan masyarakat.","Revolusi Industri merupakan rangkaian perubahan besar dalam produksi dan kehidupan masyarakat yang bermula di Britania pada abad ke-18.","Mekanisasi, penggunaan mesin uap, perkembangan pabrik, dan transportasi mengubah proses produksi serta hubungan kerja.","Perubahan industri berlangsung dalam beberapa tahap dan berbeda-beda antarwilayah. Dampaknya meliputi urbanisasi, pertumbuhan ekonomi, dan persoalan sosial.","Sejarah industri membantu menjelaskan perkembangan ekonomi dan teknologi modern.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900"],
-["sejarah","Sejarah Indonesia","Mengenal perjalanan masyarakat dan negara Indonesia.","Sejarah Indonesia mencakup perkembangan masyarakat kepulauan, kerajaan, perdagangan, kolonialisme, pergerakan nasional, kemerdekaan, dan pembentukan negara.","Sumber sejarah Indonesia meliputi prasasti, naskah, arsip, peninggalan arkeologi, serta kesaksian yang perlu diperiksa secara kritis.","Proklamasi kemerdekaan Indonesia pada 17 Agustus 1945 menjadi tonggak penting dalam sejarah pembentukan negara.","Mempelajari sejarah membantu memahami identitas, perubahan sosial, dan perjalanan bangsa.","https://images.unsplash.com/photo-1596402184320-417e7178b2cd?w=900"],
+["sejarah","Peradaban Kuno","Peradaban kuno berkembang ketika manusia membentuk masyarakat kompleks dengan sistem sosial dan budaya.","Peradaban Mesopotamia, Mesir, Lembah Indus, dan Tiongkok kuno berkembang di wilayah yang memiliki sumber air dan mendukung pertanian.","Tulisan, pemerintahan, perdagangan, teknologi, dan pembagian kerja menjadi bagian penting perkembangan peradaban.","Mempelajari peradaban kuno membantu memahami perkembangan masyarakat modern."],
+["sejarah","Jalur Perdagangan Dunia","Perdagangan menghubungkan masyarakat dan wilayah melalui pertukaran barang, pengetahuan, serta budaya.","Jalur perdagangan darat dan laut menghubungkan Asia, Afrika, dan Eropa selama berabad-abad.","Komoditas, teknologi, bahasa, agama, dan gagasan dapat menyebar melalui hubungan perdagangan.","Sejarah perdagangan membantu menjelaskan hubungan antarwilayah dan perkembangan ekonomi."],
+["sejarah","Revolusi Industri","Revolusi Industri adalah perubahan besar dalam produksi, teknologi, dan kehidupan masyarakat.","Mekanisasi produksi berkembang pesat pada tahap awal Revolusi Industri. Perkembangan berikutnya melibatkan listrik, otomasi, dan teknologi digital.","Perubahan industri meningkatkan kapasitas produksi, tetapi juga membawa tantangan sosial dan lingkungan.","Sejarah industri membantu memahami perubahan pekerjaan, kota, dan teknologi masa kini."],
 
-["teknologi","Cara Kerja Internet","Memahami jaringan yang menghubungkan perangkat.","Internet merupakan jaringan global yang menghubungkan jaringan komputer menggunakan protokol komunikasi bersama.","Perangkat menggunakan alamat IP untuk komunikasi. DNS membantu menerjemahkan nama domain menjadi informasi alamat jaringan.","Data dikirim dalam paket melalui berbagai perangkat jaringan. Protokol seperti TCP dan IP membantu mengatur komunikasi.","Internet menjadi dasar layanan pendidikan, komunikasi, penelitian, dan perdagangan digital.","https://images.unsplash.com/photo-1518770660439-4636190af475?w=900"],
-["teknologi","Pemrograman Komputer","Mengenal instruksi yang digunakan untuk membuat perangkat lunak.","Pemrograman adalah proses merancang dan menulis instruksi agar komputer melakukan tugas tertentu.","Program menggunakan variabel, tipe data, kondisi, perulangan, dan fungsi. Bahasa pemrograman menyediakan aturan untuk menuliskan instruksi tersebut.","JavaScript banyak digunakan untuk membuat interaksi pada website. HTML menyusun konten dan CSS mengatur tampilannya.","Pemrograman digunakan dalam website, aplikasi, sistem informasi, simulasi, dan otomasi.","https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=900"],
-["teknologi","Kecerdasan Buatan","Memahami sistem komputer yang melakukan tugas cerdas.","Kecerdasan buatan merupakan bidang ilmu komputer yang mengembangkan sistem untuk melakukan tugas yang biasanya membutuhkan kemampuan kognitif manusia.","Pembelajaran mesin menggunakan data untuk menemukan pola. Model dilatih melalui proses optimasi dan dievaluasi menggunakan data yang sesuai.","Hasil AI dapat mengandung kesalahan atau bias. Karena itu, informasi penting tetap perlu diverifikasi.","AI digunakan dalam penerjemahan, pengenalan gambar, analisis data, dan berbagai bidang penelitian.","https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900"],
+["teknologi","Cara Kerja Internet","Internet adalah jaringan global yang menghubungkan perangkat dan sistem komputer untuk bertukar data.","Perangkat berkomunikasi melalui protokol jaringan. DNS membantu menerjemahkan nama domain menjadi alamat IP.","Data dikirim melalui jaringan dalam bentuk paket. Server menyediakan layanan atau informasi yang diminta perangkat pengguna.","Internet digunakan untuk pendidikan, komunikasi, penelitian, dan berbagai layanan digital."],
+["teknologi","Kecerdasan Buatan","Kecerdasan buatan adalah bidang teknologi yang mengembangkan sistem untuk melakukan tugas yang biasanya membutuhkan kemampuan kognitif manusia.","Pembelajaran mesin memungkinkan sistem menemukan pola dari data. Model AI memproses masukan untuk menghasilkan prediksi atau keluaran.","Kualitas hasil AI dipengaruhi data, rancangan model, pengujian, dan cara penggunaannya.","AI digunakan dalam pendidikan, penelitian, kesehatan, industri, dan pengolahan informasi."],
+["teknologi","Keamanan Digital","Keamanan digital melindungi perangkat, akun, jaringan, dan informasi dari akses atau perubahan yang tidak sah.","Kata sandi yang kuat, autentikasi dua faktor, pembaruan perangkat lunak, dan kewaspadaan terhadap penipuan merupakan bagian penting keamanan.","Informasi pribadi sebaiknya tidak dibagikan sembarangan. Tautan dan lampiran yang mencurigakan perlu diperiksa sebelum dibuka.","Keamanan digital membantu menjaga privasi dan mengurangi risiko penyalahgunaan akun."],
 
-["bahasa","Struktur Kalimat","Memahami unsur pembentuk kalimat.","Kalimat merupakan satuan bahasa yang menyampaikan pikiran secara relatif lengkap. Struktur kalimat dapat berbeda menurut bahasa dan konteks.","Dalam bahasa Indonesia, pola dasar kalimat dapat mencakup subjek, predikat, objek, pelengkap, dan keterangan.","Pemilihan kata dan susunan kalimat memengaruhi kejelasan informasi. Kalimat efektif menyampaikan maksud secara tepat dan tidak berlebihan.","Pemahaman struktur kalimat membantu menulis, membaca, dan berkomunikasi.","https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900"],
-["bahasa","Bahasa Inggris Dasar","Mengenal kosakata dan pola komunikasi bahasa Inggris.","Bahasa Inggris merupakan bahasa Jermanik Barat yang digunakan secara luas dalam komunikasi internasional.","Kalimat bahasa Inggris umumnya memiliki susunan subjek dan predikat. Bentuk kata kerja dapat berubah sesuai waktu dan struktur kalimat.","Contoh: I study every day berarti saya belajar setiap hari. She studies every day menggunakan bentuk studies untuk subjek orang ketiga tunggal.","Bahasa Inggris digunakan dalam pendidikan, ilmu pengetahuan, perjalanan, dan komunikasi lintas negara.","https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=900"],
-["bahasa","Komunikasi dan Makna","Memahami bagaimana pesan disampaikan.","Komunikasi merupakan proses pertukaran informasi, gagasan, dan perasaan melalui simbol atau tanda.","Makna dipengaruhi konteks, pilihan kata, hubungan pembicara, serta situasi komunikasi.","Komunikasi efektif membutuhkan pesan yang jelas, pendengaran aktif, dan penyesuaian bahasa terhadap audiens.","Kajian komunikasi berguna dalam pendidikan, pekerjaan, media, dan kehidupan sosial.","https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"],
+["bahasa","Tata Bahasa","Tata bahasa adalah aturan yang mengatur pembentukan kata, frasa, klausa, dan kalimat.","Dalam bahasa Indonesia, kalimat dapat memiliki unsur subjek, predikat, objek, dan keterangan. Susunannya bergantung pada kebutuhan komunikasi.","Pemilihan kata dan struktur kalimat memengaruhi kejelasan makna.","Tata bahasa membantu seseorang menyampaikan gagasan secara tepat dalam tulisan dan percakapan."],
+["bahasa","Bahasa dan Komunikasi","Bahasa merupakan sistem tanda yang digunakan manusia untuk menyampaikan makna.","Komunikasi dapat berlangsung secara lisan, tulisan, maupun melalui isyarat. Konteks memengaruhi penafsiran pesan.","Komunikasi yang efektif memerlukan kejelasan, pemahaman konteks, dan kemampuan mendengarkan.","Bahasa berperan dalam pendidikan, kebudayaan, hubungan sosial, dan penyebaran pengetahuan."],
+["bahasa","Sastra dan Cerita","Sastra merupakan karya bahasa yang memiliki nilai artistik dan menyampaikan pengalaman atau gagasan.","Bentuk sastra meliputi puisi, cerita pendek, novel, drama, dan esai. Setiap bentuk memiliki karakteristik tersendiri.","Unsur cerita dapat mencakup tema, tokoh, alur, latar, dan sudut pandang.","Sastra membantu pembaca memahami pengalaman manusia, budaya, dan beragam cara pandang."],
 
-["ekonomi","Permintaan dan Penawaran","Mempelajari hubungan pembeli dan penjual.","Permintaan menggambarkan jumlah barang atau jasa yang ingin dan mampu dibeli pada berbagai tingkat harga dalam periode tertentu.","Penawaran menggambarkan jumlah barang atau jasa yang ingin dan mampu dijual produsen pada berbagai tingkat harga.","Dalam model sederhana, harga keseimbangan terbentuk ketika jumlah yang diminta sama dengan jumlah yang ditawarkan.","Konsep ini membantu menjelaskan perubahan harga dan keputusan pasar.","https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=900"],
-["ekonomi","Inflasi","Memahami kenaikan tingkat harga secara umum.","Inflasi adalah kenaikan tingkat harga barang dan jasa secara umum dan berkelanjutan dalam suatu perekonomian.","Inflasi dapat dipengaruhi permintaan, biaya produksi, gangguan pasokan, dan faktor moneter. Tidak semua kenaikan harga satu barang berarti inflasi umum.","Indeks harga konsumen digunakan untuk mengukur perubahan harga keranjang barang dan jasa yang dikonsumsi rumah tangga.","Pemahaman inflasi penting untuk membaca kondisi ekonomi dan kebijakan publik.","https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900"],
-["ekonomi","Kegiatan Ekonomi","Mengenal produksi, distribusi, dan konsumsi.","Kegiatan ekonomi adalah aktivitas manusia dalam menghasilkan, menyalurkan, dan menggunakan barang serta jasa.","Produksi menciptakan barang atau jasa. Distribusi menyalurkannya kepada pengguna. Konsumsi menggunakan barang atau jasa untuk memenuhi kebutuhan.","Ketiga kegiatan saling berkaitan dalam sistem ekonomi. Perubahan pada satu kegiatan dapat memengaruhi kegiatan lainnya.","Konsep ini membantu memahami aktivitas rumah tangga, perusahaan, dan pemerintah.","https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=900"],
+["ekonomi","Kebutuhan dan Kelangkaan","Ilmu ekonomi mempelajari cara manusia dan masyarakat mengelola sumber daya yang terbatas.","Kebutuhan manusia beragam, sementara sumber daya memiliki keterbatasan. Kondisi ini menimbulkan pilihan dan biaya peluang.","Biaya peluang adalah nilai alternatif terbaik yang dilepaskan ketika seseorang memilih suatu pilihan.","Konsep kelangkaan digunakan dalam keputusan rumah tangga, perusahaan, dan pemerintah."],
+["ekonomi","Permintaan dan Penawaran","Permintaan menggambarkan jumlah barang yang ingin dan mampu dibeli pada berbagai tingkat harga.","Penawaran menggambarkan jumlah barang yang ingin dan mampu dijual produsen pada berbagai tingkat harga.","Interaksi permintaan dan penawaran membantu membentuk harga serta jumlah keseimbangan pasar.","Konsep ini digunakan untuk memahami perubahan harga dan kegiatan perdagangan."],
+["ekonomi","Uang dan Perbankan","Uang merupakan alat tukar, satuan hitung, dan penyimpan nilai dalam kegiatan ekonomi.","Bank menghimpun dana, menyalurkan pembiayaan, dan menyediakan layanan pembayaran sesuai ketentuan yang berlaku.","Sistem perbankan membantu memperlancar transaksi dan menghubungkan pihak yang memiliki dana dengan pihak yang membutuhkan dana.","Pemahaman uang dan perbankan membantu masyarakat membuat keputusan ekonomi."],
 
-["lingkungan","Perubahan Iklim","Memahami perubahan jangka panjang sistem iklim.","Perubahan iklim adalah perubahan pola iklim dalam jangka panjang. Pemanasan global merupakan peningkatan suhu rata-rata permukaan Bumi.","Aktivitas manusia, terutama emisi gas rumah kaca, menjadi penyebab utama pemanasan global modern menurut penilaian ilmiah IPCC.","Dampaknya dapat mencakup kenaikan muka laut, perubahan pola hujan, gelombang panas, dan risiko terhadap ekosistem.","Mitigasi mengurangi sumber emisi, sedangkan adaptasi mengurangi kerentanan terhadap dampak perubahan iklim.","https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=900"],
-["lingkungan","Keanekaragaman Hayati","Mempelajari variasi kehidupan di Bumi.","Keanekaragaman hayati mencakup variasi genetik, spesies, dan ekosistem.","Setiap tingkat keanekaragaman memiliki peran dalam ketahanan ekosistem dan penyediaan jasa lingkungan.","Kehilangan habitat, eksploitasi berlebihan, polusi, spesies invasif, dan perubahan iklim merupakan tekanan utama terhadap keanekaragaman hayati.","Konservasi dapat dilakukan melalui perlindungan habitat, pemulihan ekosistem, dan pengelolaan berkelanjutan.","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900"],
-["lingkungan","Sumber Energi Terbarukan","Mengenal sumber energi yang dapat diperbarui.","Energi terbarukan berasal dari proses alam yang terus berlangsung atau dapat pulih dalam skala waktu manusia.","Contohnya adalah energi surya, angin, air, panas bumi, dan biomassa. Setiap sumber memiliki karakteristik serta keterbatasan.","Pemanfaatannya perlu mempertimbangkan lokasi, dampak lingkungan, keandalan jaringan, dan kebutuhan penyimpanan energi.","Energi terbarukan berperan dalam transisi menuju sistem energi rendah emisi.","https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900"],
+["lingkungan","Perubahan Iklim","Perubahan iklim adalah perubahan jangka panjang pada pola suhu dan kondisi iklim Bumi.","Gas rumah kaca seperti karbon dioksida dan metana memengaruhi keseimbangan energi atmosfer.","Aktivitas manusia, termasuk pembakaran bahan bakar fosil dan perubahan penggunaan lahan, meningkatkan konsentrasi gas rumah kaca.","Pemahaman iklim mendukung upaya pengurangan emisi dan penyesuaian terhadap dampak perubahan iklim."],
+["lingkungan","Keanekaragaman Hayati","Keanekaragaman hayati mencakup variasi kehidupan pada tingkat gen, spesies, dan ekosistem.","Keanekaragaman hayati mendukung keseimbangan ekosistem, penyediaan pangan, obat-obatan, dan berbagai jasa lingkungan.","Kehilangan habitat, pencemaran, eksploitasi berlebihan, dan perubahan iklim menjadi ancaman bagi keanekaragaman hayati.","Konservasi bertujuan menjaga spesies, habitat, dan fungsi ekosistem."],
+["lingkungan","Pengelolaan Sampah","Pengelolaan sampah mencakup pengurangan, pemilahan, pengumpulan, pengolahan, dan pembuangan yang aman.","Sampah organik dapat diolah melalui pengomposan. Sebagian sampah anorganik dapat digunakan kembali atau didaur ulang.","Prinsip mengurangi, menggunakan kembali, dan mendaur ulang membantu menekan jumlah sampah.","Pengelolaan sampah yang baik mengurangi pencemaran dan penggunaan sumber daya baru."],
 
-["sosial","Kebudayaan dan Masyarakat","Memahami nilai dan kebiasaan dalam kehidupan sosial.","Kebudayaan mencakup pengetahuan, nilai, norma, bahasa, seni, dan praktik yang dipelajari serta dibagikan dalam masyarakat.","Budaya dapat berubah melalui interaksi, migrasi, inovasi, pendidikan, dan pertukaran antarkelompok.","Memahami keragaman budaya memerlukan sikap terbuka serta penghindaran stereotip terhadap kelompok masyarakat.","Kajian budaya membantu menjelaskan identitas dan hubungan sosial.","https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900"],
-["sosial","Interaksi Sosial","Mempelajari hubungan antarindividu dan kelompok.","Interaksi sosial merupakan hubungan timbal balik yang terjadi ketika individu atau kelompok saling memengaruhi.","Interaksi dapat berbentuk kerja sama, persaingan, akomodasi, maupun konflik. Bentuknya dipengaruhi norma dan situasi sosial.","Komunikasi, empati, aturan, dan kepercayaan dapat memengaruhi kualitas hubungan sosial.","Konsep ini digunakan dalam sosiologi, pendidikan, organisasi, dan kehidupan masyarakat.","https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900"],
-["sosial","Globalisasi","Memahami hubungan dunia yang semakin terhubung.","Globalisasi merupakan proses meningkatnya hubungan dan ketergantungan antarwilayah melalui perdagangan, teknologi, budaya, dan komunikasi.","Globalisasi memungkinkan pertukaran barang, gagasan, informasi, dan teknologi melintasi batas negara.","Dampaknya beragam, termasuk peluang kerja sama, perubahan budaya, persaingan ekonomi, serta tantangan ketimpangan.","Memahami globalisasi membantu membaca hubungan internasional dan perubahan masyarakat.","https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900"]
+["sosial","Masyarakat dan Kebudayaan","Masyarakat merupakan kelompok manusia yang berinteraksi dan memiliki aturan serta kehidupan bersama.","Kebudayaan mencakup nilai, norma, bahasa, pengetahuan, seni, dan kebiasaan yang dipelajari serta diwariskan.","Kebudayaan dapat berubah melalui interaksi, inovasi, migrasi, dan perkembangan teknologi.","Ilmu sosial membantu memahami keragaman dan hubungan antaranggota masyarakat."],
+["sosial","Interaksi Sosial","Interaksi sosial adalah hubungan timbal balik antara individu atau kelompok.","Interaksi dapat berbentuk kerja sama, persaingan, akomodasi, maupun konflik.","Komunikasi dan norma sosial memengaruhi cara individu berinteraksi dalam kelompok.","Konsep interaksi sosial digunakan untuk memahami kehidupan keluarga, sekolah, dan masyarakat."],
+["sosial","Lembaga Sosial","Lembaga sosial adalah sistem norma dan aturan yang mengatur kebutuhan penting dalam masyarakat.","Keluarga, pendidikan, ekonomi, agama, dan pemerintahan merupakan contoh lembaga sosial.","Lembaga sosial memiliki fungsi mengatur perilaku, memberikan pedoman, dan menjaga keteraturan sosial.","Pemahaman lembaga sosial membantu menjelaskan bagaimana masyarakat mengatur kehidupan bersama."]
 ];
 
-const countries = {
- Asia:["Afghanistan","Arab Saudi","Armenia","Azerbaijan","Bahrain","Bangladesh","Bhutan","Brunei Darussalam","China","Filipina","Georgia","India","Indonesia","Irak","Iran","Israel","Jepang","Kamboja","Kazakhstan","Korea Selatan","Korea Utara","Kuwait","Kirgizstan","Laos","Lebanon","Malaysia","Maladewa","Mongolia","Myanmar","Nepal","Oman","Pakistan","Palestina","Qatar","Singapura","Siprus","Sri Lanka","Suriah","Tajikistan","Thailand","Timor-Leste","Turki","Turkmenistan","Uni Emirat Arab","Uzbekistan","Vietnam","Yaman","Yordania"],
- Eropa:["Albania","Andorra","Austria","Belanda","Belarus","Belgia","Bosnia dan Herzegovina","Bulgaria","Britania Raya","Ceko","Denmark","Estonia","Finlandia","Prancis","Jerman","Yunani","Hungaria","Islandia","Irlandia","Italia","Kroasia","Latvia","Liechtenstein","Lithuania","Luksemburg","Malta","Moldova","Monako","Montenegro","Norwegia","Polandia","Portugal","Rumania","Rusia","San Marino","Serbia","Slovakia","Slovenia","Spanyol","Swedia","Swiss","Ukraina","Vatikan","Makedonia Utara"],
- Amerika:["Antigua dan Barbuda","Argentina","Bahama","Barbados","Belize","Bolivia","Brasil","Kanada","Chili","Kolombia","Kosta Rika","Kuba","Dominika","Republik Dominika","Ekuador","El Salvador","Grenada","Guatemala","Guyana","Haiti","Honduras","Jamaika","Meksiko","Nikaragua","Panama","Paraguay","Peru","Saint Kitts dan Nevis","Saint Lucia","Saint Vincent dan Grenadines","Suriname","Trinidad dan Tobago","Amerika Serikat","Uruguay","Venezuela"]
-};
-
-const news = [
- {country:"Global",date:"Referensi resmi",title:"Laporan iklim global dan perkembangan sains",desc:"Untuk mengikuti laporan ilmiah dan penilaian perubahan iklim, gunakan publikasi resmi IPCC. Baca laporan lengkap untuk memahami metode, cakupan, dan temuan penelitian.",source:"IPCC",url:"https://www.ipcc.ch/reports/"},
- {country:"Global",date:"Referensi resmi",title:"Informasi kesehatan dan perkembangan dunia",desc:"WHO menerbitkan laporan, panduan, dan informasi kesehatan masyarakat. Periksa tanggal publikasi dan dokumen aslinya sebelum mengutip informasi.",source:"WHO",url:"https://www.who.int/news"},
- {country:"Global",date:"Referensi resmi",title:"Berita dan laporan pendidikan internasional",desc:"UNESCO menyediakan informasi mengenai pendidikan, ilmu pengetahuan, budaya, dan kerja sama internasional.",source:"UNESCO",url:"https://www.unesco.org/en/news"},
- {country:"Global",date:"Referensi resmi",title:"Data ekonomi dan perkembangan negara",desc:"World Bank menyediakan data dan laporan pembangunan ekonomi dari berbagai negara. Perhatikan tahun data dan metodologi yang digunakan.",source:"World Bank",url:"https://www.worldbank.org/en/news"},
- {country:"Indonesia",date:"Referensi resmi",title:"Informasi dan publikasi nasional Indonesia",desc:"Portal pemerintah Indonesia menyediakan informasi kebijakan dan pengumuman resmi dari lembaga negara.",source:"Portal Indonesia",url:"https://www.indonesia.go.id/"},
- {country:"Amerika Serikat",date:"Referensi resmi",title:"Publikasi ilmiah dan penelitian Amerika Serikat",desc:"NASA menyediakan informasi misi antariksa, pengamatan Bumi, dan penelitian sains.",source:"NASA",url:"https://www.nasa.gov/news/"},
- {country:"Eropa",date:"Referensi resmi",title:"Informasi dan kebijakan Uni Eropa",desc:"Portal resmi Uni Eropa menyediakan informasi kebijakan, institusi, dan perkembangan kawasan.",source:"European Union",url:"https://european-union.europa.eu/news-and-events_en"}
+const newsSources=[
+ {name:"UNESCO",desc:"Pendidikan, ilmu pengetahuan, budaya, dan warisan dunia.",url:"https://www.unesco.org/en"},
+ {name:"World Health Organization",desc:"Informasi kesehatan dan perkembangan kesehatan global.",url:"https://www.who.int/news"},
+ {name:"NASA",desc:"Penelitian luar angkasa, astronomi, dan sains.",url:"https://www.nasa.gov/news/"},
+ {name:"World Bank",desc:"Ekonomi, pembangunan, dan data berbagai negara.",url:"https://www.worldbank.org/en/news"},
+ {name:"United Nations",desc:"Informasi dan perkembangan kerja sama internasional.",url:"https://news.un.org/en/"},
+ {name:"IPCC",desc:"Laporan ilmiah mengenai perubahan iklim.",url:"https://www.ipcc.ch/"},
+ {name:"Badan Pusat Statistik",desc:"Data resmi statistik Indonesia.",url:"https://www.bps.go.id/"},
+ {name:"BMKG",desc:"Informasi cuaca, iklim, dan gempa bumi Indonesia.",url:"https://www.bmkg.go.id/"}
 ];
 
-let currentPage = "home";
-let selectedRegion = "";
-let selectedLanguage = "id";
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
 
-function cardSubject(s){
- return `<article class="subject" onclick="showSubject('${s.id}')">
- <img src="${s.img}" alt="${s.name}" loading="lazy">
- <div class="subject-body"><h3>${s.name}</h3><p>${s.desc}</p>
- <span class="tag">Jelajahi materi</span></div></article>`;
+function renderSubjects(){
+ const html=subjects.map(s=>`
+ <article class="subject" onclick="showSubject('${s.id}')">
+  <img src="${s.img}" alt="${escapeHTML(s.name)}" loading="lazy">
+  <div class="subject-body">
+   <h3>${s.name}</h3><p>${s.desc}</p>
+   <span class="tag">Pelajari materi →</span>
+  </div>
+ </article>`).join("");
+ document.getElementById("homeSubjects").innerHTML=html;
 }
-function cardLesson(l){
- return `<article class="article" onclick="showLesson('${encodeURIComponent(l[1])}')">
- <img src="${l[7]}" alt="${l[1]}" loading="lazy">
- <div class="article-body"><div class="meta">${subjectName(l[0])}</div>
- <h3>${l[1]}</h3><p>${l[2]}</p></div></article>`;
+
+function renderPopular(){
+ const chosen=[lessons[0],lessons[4],lessons[12]];
+ document.getElementById("popular").innerHTML=chosen.map((l,i)=>`
+ <article class="article" onclick="showLesson(${lessons.indexOf(l)})">
+  <img src="${subjects.find(s=>s.id===l[0]).img}" alt="${escapeHTML(l[1])}" loading="lazy">
+  <div class="article-body">
+   <div class="meta">${subjects.find(s=>s.id===l[0]).name}</div>
+   <h3>${l[1]}</h3><p>${l[2]}</p>
+  </div>
+ </article>`).join("");
 }
-function subjectName(id){
- return subjects.find(s=>s.id===id)?.name||id;
+
+function renderNews(){
+ const html=newsSources.map(n=>`
+ <article class="news">
+  <div class="meta">SUMBER INFORMASI RESMI</div>
+  <h3>${n.name}</h3><p>${n.desc}</p>
+  <a href="${n.url}" target="_blank" rel="noopener">Kunjungi sumber ↗</a>
+ </article>`).join("");
+ document.getElementById("homeNews").innerHTML=html;
 }
-function renderHome(){
- document.getElementById("homeSubjects").innerHTML=subjects.map(cardSubject).join("");
- document.getElementById("popular").innerHTML=lessons.slice(0,6).map(cardLesson).join("");
- document.getElementById("homeNews").innerHTML=news.slice(0,4).map(cardNews).join("");
-}
-function cardNews(n){
- return `<article class="news"><div class="meta">${n.country} · ${n.date}</div>
- <h3>${n.title}</h3><p>${n.desc}</p>
- <a href="${n.url}" target="_blank" rel="noopener">Sumber resmi: ${n.source} ↗</a></article>`;
-}
+
 function showPage(html){
  document.getElementById("homePage").classList.add("hidden");
- const p=document.getElementById("otherPage");
- p.classList.remove("hidden");p.innerHTML=html;currentPage="other";
- window.scrollTo(0,0);
+ const page=document.getElementById("otherPage");
+ page.classList.remove("hidden");
+ page.innerHTML=html;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function home(){
  document.getElementById("homePage").classList.remove("hidden");
  document.getElementById("otherPage").classList.add("hidden");
- currentPage="home";window.scrollTo(0,0);
+ window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function showSubjects(){
- showPage(`<button class="secondary back" onclick="home()">← Beranda</button>
- <div class="sectionhead"><div><h2>Semua Bidang Ilmu</h2>
- <p>Jelajahi cabang pengetahuan Chafana.</p></div></div>
- <div class="grid">${subjects.map(cardSubject).join("")}</div>`);
+ showPage(`
+ <button class="secondary back" onclick="home()">← Kembali</button>
+ <div class="sectionhead"><div><h2>Semua Bidang Ilmu</h2><p>Pilih bidang yang ingin kamu pelajari.</p></div></div>
+ <div class="grid">${subjects.map(s=>`
+ <article class="subject" onclick="showSubject('${s.id}')">
+ <img src="${s.img}" alt="${escapeHTML(s.name)}" loading="lazy">
+ <div class="subject-body"><h3>${s.name}</h3><p>${s.desc}</p><span class="tag">Buka bidang →</span></div>
+ </article>`).join("")}</div>`);
 }
+
 function showSubject(id){
- const s=subjects.find(x=>x.id===id);
- if(!s)return;
- const items=lessons.filter(l=>l[0]===id);
- showPage(`<button class="secondary back" onclick="showSubjects()">← Semua bidang</button>
- <div class="panel" style="margin-bottom:20px">
- <img src="${s.img}" alt="${s.name}" style="width:100%;height:190px;object-fit:cover;border-radius:8px">
- <h1>${s.name}</h1><p>${s.desc}</p>
- </div><h2>Materi ${s.name}</h2>
- <div class="article-grid">${items.map(cardLesson).join("")}</div>`);
-}
-function showLesson(encoded){
- const title=decodeURIComponent(encoded);
- const l=lessons.find(x=>x[1]===title);
- if(!l)return;
- showPage(`<div class="detail">
- <button class="secondary back" onclick="showSubject('${l[0]}')">← Kembali ke ${subjectName(l[0])}</button>
- <div class="meta">${subjectName(l[0])} · Materi pembelajaran</div>
- <h1>${l[1]}</h1><p class="intro">${l[2]}</p>
- <img src="${l[7]}" alt="${l[1]}">
- <h2>Pengertian dan konsep dasar</h2><p>${l[3]}</p>
- <h2>Penjelasan lebih lanjut</h2><p>${l[4]}</p>
- <h2>Contoh dan penerapan</h2><p>${l[5]}</p>
- <div class="detailbox"><strong>Hubungan dengan kehidupan nyata</strong><p>${l[6]}</p></div>
- <h2>Kesimpulan</h2><p>${l[1]} merupakan bagian penting dari bidang ${subjectName(l[0])}. Memahami konsep, hubungan, dan penerapannya membantu membangun pengetahuan yang lebih kuat.</p>
- <p class="meta">Catatan: Materi pengantar ini perlu dikembangkan dengan referensi ilmiah dan sumber primer sebelum diterbitkan sebagai artikel akademik lengkap.</p>
+ const subject=subjects.find(s=>s.id===id);
+ const list=lessons.map((l,i)=>({...l,index:i})).filter(l=>l[0]===id);
+ showPage(`
+ <button class="secondary back" onclick="showSubjects()">← Semua bidang ilmu</button>
+ <div class="detail">
+ <img src="${subject.img}" alt="${escapeHTML(subject.name)}">
+ <h1>${subject.name}</h1><p class="intro">${subject.desc}</p>
+ <div class="detailbox">Pilih materi untuk membaca penjelasan dan contoh pembahasannya.</div>
+ <h2>Daftar Materi</h2>
+ <div class="panel">${list.map(l=>`
+ <div style="padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="showLesson(${l.index})">
+ <strong>${l[1]}</strong><div class="meta">Baca materi →</div>
+ </div>`).join("")}</div>
  </div>`);
 }
+
+function showLesson(index){
+ const l=lessons[index];
+ const subject=subjects.find(s=>s.id===l[0]);
+ showPage(`
+ <button class="secondary back" onclick="showSubject('${l[0]}')">← Kembali ke ${subject.name}</button>
+ <article class="detail">
+ <img src="${subject.img}" alt="${escapeHTML(l[1])}">
+ <div class="meta">${subject.name} · Materi pembelajaran</div>
+ <h1>${l[1]}</h1>
+ <p class="intro">${l[2]}</p>
+ <h2>Penjelasan</h2><p>${l[3]}</p>
+ <h2>Konsep penting</h2><p>${l[4]}</p>
+ <h2>Penerapan dalam kehidupan</h2><p>${l[5]}</p>
+ <div class="detailbox"><strong>Kesimpulan</strong><p>${l[1]} merupakan salah satu konsep penting dalam bidang ${subject.name}. Memahami konsep dasarnya membantu kita menghubungkannya dengan berbagai peristiwa dan penerapan dalam kehidupan sehari-hari.</p></div>
+ </article>`);
+}
+
 function showNews(){
- showPage(`<button class="secondary back" onclick="home()">← Beranda</button>
- <h1>Berita dan informasi dunia</h1>
- <p class="meta">Kumpulan pintu menuju publikasi resmi lembaga internasional dan pemerintah.</p>
- <div class="newslist">${news.map(cardNews).join("")}</div>
- <div class="detailbox" style="margin-top:20px"><strong>Catatan verifikasi</strong>
- <p>Daftar ini berisi tautan sumber resmi, bukan umpan berita langsung. Tanggal dan isi berita harus diperiksa pada halaman penerbit. Arsip berita lama dan berita terbaru akan membutuhkan integrasi API/backend.</p></div>`);
+ showPage(`
+ <button class="secondary back" onclick="home()">← Beranda</button>
+ <div class="detail"><h1>Informasi Internasional</h1>
+ <p class="intro">Kunjungi sumber resmi untuk membaca informasi, laporan, dan perkembangan terbaru dari berbagai bidang.</p>
+ <div class="detailbox">Halaman ini berisi tautan ke lembaga resmi, bukan siaran berita langsung. Periksa tanggal dan isi publikasi pada situs sumber.</div>
+ <div class="newslist">${newsSources.map(n=>`
+ <article class="news"><div class="meta">SUMBER RESMI</div><h3>${n.name}</h3>
+ <p>${n.desc}</p><a href="${n.url}" target="_blank" rel="noopener">Buka situs resmi ↗</a></article>`).join("")}</div>
+ </div>`);
 }
+
 function showRegions(){
- showPage(`<button class="secondary back" onclick="home()">← Beranda</button>
- <h1>Jelajahi negara di dunia</h1>
- <p>Pilih wilayah untuk melihat daftar negara.</p>
+ showPage(`
+ <button class="secondary back" onclick="home()">← Beranda</button>
+ <div class="detail"><h1>Jelajahi Dunia</h1>
+ <p class="intro">Pilih kawasan untuk melihat daftar negara dan informasi dasarnya.</p>
  <div class="region-grid">
- <button class="region" onclick="showCountries('Asia')"><strong>Asia</strong><span>Jelajahi negara di Asia</span></button>
- <button class="region" onclick="showCountries('Eropa')"><strong>Eropa</strong><span>Jelajahi negara di Eropa</span></button>
- <button class="region" onclick="showCountries('Amerika')"><strong>Amerika</strong><span>Jelajahi negara di Amerika</span></button>
+ <button class="region" onclick="showCountries('Asia')"><strong>Asia</strong><span>Jelajahi negara Asia</span></button>
+ <button class="region" onclick="showCountries('Europe')"><strong>Eropa</strong><span>Jelajahi negara Eropa</span></button>
+ <button class="region" onclick="showCountries('Americas')"><strong>Amerika</strong><span>Jelajahi negara Amerika</span></button>
+ <button class="region" onclick="showCountries('Africa')"><strong>Afrika</strong><span>Jelajahi negara Afrika</span></button>
+ <button class="region" onclick="showCountries('Oceania')"><strong>Oseania</strong><span>Jelajahi negara Oseania</span></button>
+ </div>
+ <div id="countryArea"></div>
  </div>`);
 }
-function showCountries(region){
- selectedRegion=region;
- showPage(`<button class="secondary back" onclick="showRegions()">← Wilayah</button>
- <h1>Negara di ${region}</h1>
- <p class="meta">${countries[region].length} entri negara/wilayah dalam daftar awal.</p>
- <div class="country-grid">${countries[region].map(c=>`<button class="country" onclick="showCountry('${c.replace(/'/g,"\\'")}','${region}')">${c} →</button>`).join("")}</div>`);
-}
-function showCountry(country,region){
- showPage(`<button class="secondary back" onclick="showCountries('${region}')">← Kembali ke ${region}</button>
- <div class="detail"><div class="eyebrow">Chafana World</div>
- <h1>${country}</h1>
- <p class="intro">Halaman informasi negara dalam jaringan pengetahuan Chafana.</p>
- <div class="detailbox"><strong>Profil negara</strong><p>Informasi mengenai geografi, sejarah, pemerintahan, penduduk, ekonomi, budaya, dan perkembangan terbaru akan ditampilkan di sini setelah terhubung ke database.</p></div>
- <h2>Informasi resmi</h2><p>Gunakan portal pemerintah dan lembaga statistik resmi negara untuk memperoleh data yang dapat diverifikasi.</p>
- </div>`);
-}
-function showAbout(){
- showPage(`<button class="secondary back" onclick="home()">← Beranda</button>
- <div class="detail"><div class="eyebrow">About Chafana</div>
- <h1>Learn. Explore. Grow.</h1>
- <p class="intro">Chafana adalah konsep platform pembelajaran dan informasi internasional.</p>
- <h2>Misi</h2><p>Menyediakan pengetahuan yang mudah dipahami, terstruktur, dan dapat ditelusuri sumbernya.</p>
- <h2>Prinsip informasi</h2><p>Materi perlu menggunakan referensi tepercaya. Berita perlu memiliki sumber penerbit, tanggal, konteks, dan tautan menuju dokumen asli.</p>
- <h2>Teknologi</h2><p>Antarmuka menggunakan HTML, CSS, dan JavaScript. Supabase direncanakan sebagai layanan backend.</p></div>`);
-}
-function toggleTheme(){
- document.body.classList.toggle("dark");
- localStorage.setItem("chafana-theme",document.body.classList.contains("dark")?"dark":"light");
-}
-function changeLanguage(){
- selectedLanguage=document.getElementById("language").value;
- if(selectedLanguage==="en"){
- alert("English interface translation will be enabled after translation content is added.");
- document.getElementById("language").value="id";
- }else{
- document.documentElement.lang="id";
+
+let allCountries=[];
+async function showCountries(region){
+ if(!document.getElementById("countryArea")) showRegions();
+ const area=document.getElementById("countryArea");
+ area.innerHTML='<div class="panel" style="margin-top:20px">Sedang memuat data negara...</div>';
+ try{
+  if(!allCountries.length){
+   const response=await fetch("https://restcountries.com/v3.1/all?fields=name,flags,region,capital,population,cca3");
+   if(!response.ok) throw new Error("Gagal mengambil data");
+   allCountries=await response.json();
+  }
+  const filtered=allCountries.filter(c=>c.region===region).sort((a,b)=>a.name.common.localeCompare(b.name.common));
+  area.innerHTML=`
+   <h2>${region==="Americas"?"Amerika":region}</h2>
+   <input class="search" id="countrySearch" placeholder="Cari negara..." oninput="filterCountries()" style="margin:10px 0">
+   <div class="meta" id="countryCount">${filtered.length} negara ditemukan</div>
+   <div class="country-grid" id="countryList" style="margin-top:12px">
+   ${filtered.map(c=>countryCard(c)).join("")}
+   </div>`;
+  window.currentRegionCountries=filtered;
+ }catch(e){
+  area.innerHTML='<div class="panel">Data negara belum dapat dimuat. Periksa koneksi internet lalu coba lagi.</div>';
  }
 }
-function init(){
- if(localStorage.getItem("chafana-theme")==="dark")document.body.classList.add("dark");
- renderHome();
+
+function countryCard(c){
+ return `<button class="country" onclick="countryDetail('${c.cca3}')">${c.flags?.svg||c.flags?.png?"<img src='"+(c.flags.svg||c.flags.png)+"' style='width:25px;height:17px;object-fit:cover;vertical-align:middle;margin-right:7px' alt='Bendera'>":""}${escapeHTML(c.name.common)}</button>`;
 }
-init();
+
+function filterCountries(){
+ const q=document.getElementById("countrySearch").value.toLowerCase();
+ const list=window.currentRegionCountries.filter(c=>c.name.common.toLowerCase().includes(q));
+ document.getElementById("countryList").innerHTML=list.map(countryCard).join("")||'<div class="empty">Negara tidak ditemukan.</div>';
+ document.getElementById("countryCount").textContent=list.length+" negara ditemukan";
+}
+
+function countryDetail(code){
+ const c=allCountries.find(x=>x.cca3===code);
+ if(!c)return;
+ const regionName=c.region==="Americas"?"Amerika":c.region;
+ showPage(`
+ <button class="secondary back" onclick="showCountries('${c.region}')">← Kembali ke daftar negara</button>
+ <div class="detail">
+ <div class="panel">
+ <div style="font-size:48px">${c.flags?.emoji||""}</div>
+ <h1>${escapeHTML(c.name.common)}</h1>
+ <p class="intro">${escapeHTML(c.name.official||c.name.common)}</p>
+ <h2>Informasi Negara</h2>
+ <p><strong>Kawasan:</strong> ${escapeHTML(regionName)}</p>
+ <p><strong>Ibu kota:</strong> ${escapeHTML((c.capital||["Tidak tersedia"]).join(", "))}</p>
+ <p><strong>Populasi:</strong> ${(c.population||0).toLocaleString("id-ID")} jiwa</p>
+ <p><strong>Kode negara:</strong> ${escapeHTML(c.cca3)}</p>
+ <div class="detailbox">Data ringkas negara diperoleh dari REST Countries. Informasi dapat berubah dan sebaiknya diperiksa kembali melalui sumber resmi negara terkait.</div>
+ </div></div>`);
+}
+
+function showAbout(){
+ showPage(`
+ <button class="secondary back" onclick="home()">← Beranda</button>
+ <div class="detail">
+ <h1>Tentang OneEducation</h1>
+ <p class="intro">Learn. Explore. Grow.</p>
+ <div class="panel">
+ <p>OneEducation adalah platform pendidikan dan pengetahuan yang dirancang untuk membantu masyarakat mempelajari berbagai bidang ilmu serta mengenal dunia.</p>
+ <h2>Tujuan Kami</h2>
+ <p>Membuat pengetahuan lebih mudah dijangkau, dipahami, dan dieksplorasi melalui materi pendidikan yang terstruktur.</p>
+ <h2>Bidang Pembelajaran</h2>
+ <p>Matematika, fisika, kimia, biologi, astronomi, geografi, sejarah, teknologi, bahasa, ekonomi, lingkungan, dan ilmu sosial.</p>
+ <h2>Informasi</h2>
+ <p>Materi dan tautan informasi disediakan untuk tujuan pendidikan. Periksa sumber asli untuk memastikan informasi terbaru dan akurat.</p>
+ </div>
+ </div>`);
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("oneeducation-theme",document.body.classList.contains("dark")?"dark":"light");
+}
+if(localStorage.getItem("oneeducation-theme")==="dark"){
+ document.body.classList.add("dark");
+}
+
+renderSubjects();
+renderPopular();
+renderNews();
 </script>
 </body>
 </html>
